@@ -10,9 +10,10 @@
   Play-Store-App nur bei einer sofortigen Weiterleitung, nicht nach einem Timer oder über „Zurück“.
   Alles andere (Computer, unbekannte Geräte, ausgeschaltetes JavaScript) sieht die zwei Links unten.
 
-  ?s=<name> setzt die Quelle für Google Play (utm_source im referrer, Play Console: Store-Eintrag,
-  Akquisition, „Anzeigen und Verweise“). Ohne ?s= heißt die Quelle „poster“. Für den App Store bräuchte
-  das einen Kampagnen-Link mit pt-Token aus App Store Connect, den es noch nicht gibt.
+  ?s=<name> setzt die Quelle für beide Läden. Google Play: utm_source im referrer (Play Console,
+  Store-Eintrag, Akquisition, „Anzeigen und Verweise“). App Store: Kampagnen-Link mit ct=<name> und dem
+  Anbieter-Token pt=129287475 der ly-webstudio UG (App Store Connect, Analyse, Akquise, Kampagnen; seit
+  29.11.2026). Apple zeigt eine Kampagne erst ab fünf Geräten. Ohne ?s= heißt die Quelle „poster“.
 -->
 <head>
     <meta charset="utf-8">
@@ -24,7 +25,7 @@
       var quelle = m ? m[1] : 'poster';
       var ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
       if (ios) {
-        location.replace('https://apps.apple.com/app/id6799707730');
+        location.replace('https://apps.apple.com/app/apple-store/id6799707730?pt=129287475&ct=' + quelle + '&mt=8');
       } else if (/Android/i.test(u)) {
         location.replace('https://play.google.com/store/apps/details?id=com.lywebstudio.ginger&referrer=' +
           encodeURIComponent('utm_source=' + quelle + '&utm_campaign=gingr-app'));
@@ -64,7 +65,7 @@
   <h1>GingR</h1>
   <p>Free gym log for iPhone and Android.</p>
   <ul>
-    <li><a class="laden" href="https://apps.apple.com/app/id6799707730">Download on the App Store</a></li>
+    <li><a class="laden" href="https://apps.apple.com/app/apple-store/id6799707730?pt=129287475&amp;ct=poster&amp;mt=8">Download on the App Store</a></li>
     <li><a class="laden" href="https://play.google.com/store/apps/details?id=com.lywebstudio.ginger&amp;referrer=utm_source%3Dposter%26utm_campaign%3Dgingr-app">Get it on Google Play</a></li>
   </ul>
   <p class="mehr"><a href="/en/gingr/">More about GingR</a></p>
