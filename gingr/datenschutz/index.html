@@ -26,7 +26,7 @@
 <p class="legal-lang"><a href="#de">Deutsch</a> · <a href="#en">English</a></p>
 
 <h1 id="de">Datenschutz</h1>
-<p class="legal-meta">GingR · Stand: 26. November 2026</p>
+<p class="legal-meta">GingR · Stand: 4. Dezember 2026</p>
 
 <p>GingR ist ein Trainingstagebuch der ly-webstudio UG (haftungsbeschränkt). Hier steht, welche
 Daten die App verarbeitet, wer sie sieht und wie du sie wieder löschst.</p>
@@ -174,15 +174,16 @@ enthalten. Sentry löscht die Berichte spätestens nach 90 Tagen. Abschalten kan
 
 <h2>Übungsvorschläge</h2>
 <p>Nur auf Knopfdruck und erst nach einmaliger Zustimmung schickt GingR über unseren Server bei
-Supabase eine Anfrage an Googles KI-Dienst Gemini.</p>
+Supabase eine Anfrage an Claude, den KI-Dienst von Anthropic.</p>
 <p><strong>Geschickt werden:</strong> die gewählten Muskelgruppen, passende Übungen aus dem
 Katalog, was in der Routine oder im Training schon drin ist, pro Katalogübung ein Ja oder Nein, ob
 du sie regelmäßig trainierst, und mitten im Training die Zahl der Sätze pro Muskelgruppe in diesem
 Training.</p>
 <p><strong>Nicht geschickt werden:</strong> Gewichte, Rekorde, Körperdaten, dein Name, dein Konto,
 Notizen und selbst angelegte Übungen.</p>
-<p>Google speichert Anfrage und Antwort bis zu 55 Tage, nur um Missbrauch zu erkennen, und nutzt
-sie nicht zum Training seiner Modelle. Unser Server speichert pro Vorschlag Zeitpunkt und Umfang,
+<p>Anthropic löscht Anfrage und Antwort nach spätestens 30 Tagen und nutzt sie nicht zum Training
+seiner Modelle. Fällt eine Anfrage als Verstoß gegen die Nutzungsregeln auf, bewahrt Anthropic sie
+bis zu zwei Jahre auf. Unser Server speichert pro Vorschlag Zeitpunkt und Umfang,
 um das Kontingent zu zählen, bis du dein Konto löschst. Abschalten kannst du die Vorschläge in den
 Einstellungen.</p>
 
@@ -195,7 +196,7 @@ Einstellungen.</p>
   <li><strong>Expo:</strong> App-Updates und Zustellung von Benachrichtigungen.</li>
   <li><strong>Apple</strong> und <strong>Google:</strong> Anmeldung, wenn du sie nutzt, und
     Zustellung von Benachrichtigungen.</li>
-  <li><strong>Google:</strong> Übungsvorschläge, nur auf Knopfdruck.</li>
+  <li><strong>Anthropic:</strong> Übungsvorschläge, nur auf Knopfdruck.</li>
   <li><strong>GitHub:</strong> Hosting dieser Webseite (Server-Protokolle mit IP-Adresse).</li>
   <li><strong>Polizei und Staatsanwaltschaft:</strong> nur wenn wir strafbare Inhalte melden, dann
     der Inhalt und die Kontodaten der Person dahinter.</li>
@@ -203,10 +204,10 @@ Einstellungen.</p>
 <p>Es gibt keine Werbenetzwerke, keine Analyse-SDKs und keinen Verkauf von Daten.</p>
 
 <h2>Übermittlung in Drittländer</h2>
-<p>Supabase, Sentry, Expo, Apple, Google und GitHub sind Unternehmen mit Sitz in den USA. Auch wenn
+<p>Supabase, Sentry, Expo, Apple, Google, Anthropic und GitHub sind Unternehmen mit Sitz in den USA. Auch wenn
 die Daten in der EU liegen, ist ein Zugriff aus den USA möglich. Grundlage ist das EU-US Data
 Privacy Framework (Apple, Google, Sentry, GitHub) bzw. die EU-Standardvertragsklauseln (Supabase,
-Expo), Art. 45 und 46 DSGVO.</p>
+Expo, Anthropic), Art. 45 und 46 DSGVO.</p>
 
 <h2>Rechtsgrundlagen</h2>
 <ul>
@@ -229,7 +230,8 @@ Expo), Art. 45 und 46 DSGVO.</p>
 
 <h2>Aufbewahrung und Löschung</h2>
 <p>Kontodaten und das Protokoll gesendeter Benachrichtigungen bleiben, solange das Konto besteht.
-Sentry löscht Berichte spätestens nach 90 Tagen, Google Anfragen an die KI spätestens nach 55 Tagen.
+Sentry löscht Berichte spätestens nach 90 Tagen, Anthropic Anfragen an die KI spätestens nach 30 Tagen
+(bei einem Verstoß gegen die Nutzungsregeln bis zu zwei Jahre).
 Meldungen bewahren wir auf, solange wir sie für die Moderation brauchen, höchstens zwei Jahre; nach
 einer Kontolöschung bleiben sie bis dahin ohne Bezug zu deiner Person. Gesicherte Körperfotos
 bleiben, bis du den Eintrag löschst, die Sicherung mit „Kopien löschen“ ausschaltest oder dein
@@ -266,7 +268,7 @@ Buchfinkweg 50, 12351 Berlin. E-Mail:
 
 <div class="legal-en" lang="en">
 <h1 id="en">Privacy</h1>
-<p class="legal-meta">GingR · Last updated: 26 November 2026</p>
+<p class="legal-meta">GingR · Last updated: 4 December 2026</p>
 
 <p>GingR is a training log made by ly-webstudio UG (haftungsbeschränkt). This page explains what
 data the app handles, who can see it and how to delete it.</p>
@@ -400,14 +402,15 @@ name. Server request addresses can contain your random account ID. Sentry delete
 
 <h2>Exercise suggestions</h2>
 <p>Only when you press the button, and only after you have agreed once, GingR sends a request
-through our server at Supabase to Google's AI service Gemini.</p>
+through our server at Supabase to Claude, Anthropic's AI service.</p>
 <p><strong>Sent:</strong> the muscle groups you picked, matching exercises from the catalogue, what
 the routine or workout already contains, a yes or no per catalogue exercise for whether you train
 it regularly, and during a workout the number of sets per muscle group in that workout.</p>
 <p><strong>Not sent:</strong> weights, records, body data, your name, your account, notes and
 exercises you created yourself.</p>
-<p>Google keeps request and response for up to 55 days, only to detect abuse, and does not use them
-to train its models. Our server stores the time and size of each suggestion to count the allowance,
+<p>Anthropic deletes request and response after 30 days at most and does not use them to train its
+models. If a request is flagged as breaking its usage rules, Anthropic keeps it for up to two years.
+Our server stores the time and size of each suggestion to count the allowance,
 until you delete your account. You can switch suggestions off in settings.</p>
 
 <h2>Who receives data</h2>
@@ -418,7 +421,7 @@ until you delete your account. You can switch suggestions off in settings.</p>
   <li><strong>Expo:</strong> app updates and delivery of notifications.</li>
   <li><strong>Apple</strong> and <strong>Google:</strong> sign-in if you use them, and delivery of
     notifications.</li>
-  <li><strong>Google:</strong> exercise suggestions, only when you press the button.</li>
+  <li><strong>Anthropic:</strong> exercise suggestions, only when you press the button.</li>
   <li><strong>GitHub:</strong> hosting of this website (server logs with IP address).</li>
   <li><strong>Police and prosecutors:</strong> only if we report criminal content, then the content
     and the account data of the person behind it.</li>
@@ -426,9 +429,9 @@ until you delete your account. You can switch suggestions off in settings.</p>
 <p>There are no ad networks, no analytics SDKs and no sale of data.</p>
 
 <h2>Transfers outside the EU</h2>
-<p>Supabase, Sentry, Expo, Apple, Google and GitHub are companies based in the USA. Even where data
+<p>Supabase, Sentry, Expo, Apple, Google, Anthropic and GitHub are companies based in the USA. Even where data
 is stored in the EU, access from the USA is possible. The basis is the EU-US Data Privacy Framework
-(Apple, Google, Sentry, GitHub) or the EU standard contractual clauses (Supabase, Expo), Art. 45 and
+(Apple, Google, Sentry, GitHub) or the EU standard contractual clauses (Supabase, Expo, Anthropic), Art. 45 and
 46 GDPR.</p>
 
 <h2>Legal bases</h2>
@@ -451,7 +454,8 @@ is stored in the EU, access from the USA is possible. The basis is the EU-US Dat
 
 <h2>Retention and deletion</h2>
 <p>Account data and the log of notifications sent are kept as long as the account exists. Sentry
-deletes reports after 90 days at most, Google deletes AI requests after 55 days at most. We keep
+deletes reports after 90 days at most, Anthropic deletes AI requests after 30 days at most (up to two
+years if one is flagged as breaking its usage rules). We keep
 reports as long as we need them for moderation, two years at most; after an account is deleted they
 are kept until then with nothing that links them to you. Backed-up body photos are kept until you
 delete the entry, turn the backup off with “Delete copies” or delete your account.</p>
