@@ -52,6 +52,10 @@ Repo steht.
 1. **Keine Anfrage an Dritte beim Laden.** Keine Schriften von Google, kein CDN, keine eingebettete
    Karte, keine Analyse. Das behauptet die Datenschutzerklärung in Abschnitt 7, also muss es stimmen.
    Prüfbar mit `weigh.mjs` (siehe unten): `fremdeHosts` muss `[]` sein.
+   **Eine Ausnahme, seit Dezember 2026:** `gingr/app/` zählt seine Aufrufe und sendet dafür eine
+   Anfrage an Supabase (Quelle, Geräteart, Ereignis; kein Cookie, keine Kennung). Leon wollte wissen,
+   wie viele Menschen über eine Anzeige ankommen. Die Ausnahme steht in Abschnitt 7 der
+   Datenschutzerklärung mit eigenem Absatz, und sie gilt nur für diese eine Seite.
 2. **Keine Emoji als Symbole.** Die drei alten Beispielseiten unter `demos/` sind im September 2026
    gelöscht worden, weil sie zusammen 85 Emoji enthielten und dadurch nach Bausatz aussahen.
 
