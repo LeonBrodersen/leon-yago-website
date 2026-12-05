@@ -14,6 +14,17 @@
   Store-Eintrag, Akquisition, „Anzeigen und Verweise“). App Store: Kampagnen-Link mit ct=<name> und dem
   Anbieter-Token pt=129287475 der ly-webstudio UG (App Store Connect, Analyse, Akquise, Kampagnen; seit
   29.11.2026). Apple zeigt eine Kampagne erst ab fünf Geräten. Ohne ?s= heißt die Quelle „poster“.
+
+  Eigener Zähler (seit Dezember 2026): Die Läden zeigen nur Downloads, und Apple erst ab fünf. Wie viele
+  überhaupt hier ankommen, zählt die Seite deshalb selbst: ein Aufruf beim Öffnen und einer beim Tippen
+  auf einen der zwei Links unten. Gesendet werden nur drei Wörter: Quelle (?s=), Gerät (ios, android,
+  other) und Ereignis (visit, store-ios, store-android). Kein Cookie, nichts wird auf dem Gerät gespeichert,
+  keine Kennung. Empfänger ist die Funktion „count-link“ im Supabase-Projekt von GingR, fest auf Irland
+  gestellt (forceFunctionRegion); sie zählt in der Tabelle link_visit je Tag (GymApp:
+  supabase/functions/count-link, supabase/migrations/0056_link_visit.sql, docs/werbung.md).
+  navigator.sendBeacon() übergibt den Aufruf dem Browser und kehrt sofort zurück, die Weiterleitung
+  bleibt also synchron (siehe oben, Chrome auf Android). Schlägt das Zählen fehl, merkt der Besucher
+  nichts. Steht so in /datenschutz.html, Abschnitt 7: Wer hier etwas ändert, ändert auch dort.
 -->
 <head>
     <meta charset="utf-8">
@@ -24,11 +35,25 @@
       var m = /[?&]s=([a-z0-9-]{1,30})(&|$)/.exec(location.search);
       var quelle = m ? m[1] : 'poster';
       var ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
+      var android = !ios && /Android/i.test(u);
+      var geraet = ios ? 'ios' : android ? 'android' : 'other';
+      function zaehle(ereignis) {
+        try {
+          navigator.sendBeacon('https://ukbekvqihidbbnjpnlmo.supabase.co/functions/v1/count-link' +
+            '?forceFunctionRegion=eu-west-1&s=' + quelle + '&d=' + geraet + '&e=' + ereignis);
+        } catch (e) {}
+      }
+      zaehle('visit');
       if (ios) {
         location.replace('https://apps.apple.com/app/apple-store/id6799707730?pt=129287475&ct=' + quelle + '&mt=8');
-      } else if (/Android/i.test(u)) {
+      } else if (android) {
         location.replace('https://play.google.com/store/apps/details?id=com.lywebstudio.ginger&referrer=' +
           encodeURIComponent('utm_source=' + quelle + '&utm_campaign=gingr-app'));
+      } else {
+        document.addEventListener('click', function (klick) {
+          var link = klick.target && klick.target.closest ? klick.target.closest('a[data-laden]') : null;
+          if (link) zaehle(link.getAttribute('data-laden'));
+        });
       }
     })();
     </script>
@@ -65,8 +90,8 @@
   <h1>GingR</h1>
   <p>Free gym log for iPhone and Android.</p>
   <ul>
-    <li><a class="laden" href="https://apps.apple.com/app/apple-store/id6799707730?pt=129287475&amp;ct=poster&amp;mt=8">Download on the App Store</a></li>
-    <li><a class="laden" href="https://play.google.com/store/apps/details?id=com.lywebstudio.ginger&amp;referrer=utm_source%3Dposter%26utm_campaign%3Dgingr-app">Get it on Google Play</a></li>
+    <li><a class="laden" data-laden="store-ios" href="https://apps.apple.com/app/apple-store/id6799707730?pt=129287475&amp;ct=poster&amp;mt=8">Download on the App Store</a></li>
+    <li><a class="laden" data-laden="store-android" href="https://play.google.com/store/apps/details?id=com.lywebstudio.ginger&amp;referrer=utm_source%3Dposter%26utm_campaign%3Dgingr-app">Get it on Google Play</a></li>
   </ul>
   <p class="mehr"><a href="/en/gingr/">More about GingR</a></p>
 </main>
