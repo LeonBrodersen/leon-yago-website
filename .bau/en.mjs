@@ -168,3 +168,79 @@ export const LAGEN = [
   // 01-workout
   ['{{L:428,1230.6,440,1254.6}}', '{{L:376.7,1230.6,388.7,1254.6}}'],
 ];
+
+// Die Wechsel-Seite /en/gingr/switch/ entsteht aus umzug.html. Was Kopf, Leiste und Fuß mit der Produktseite
+// gemeinsam haben, kommt aus PAARE (wie), damit ein Wort nur an einer Stelle steht. Der Weg in Schritt 3 ist der
+// der App (src/i18n/locales/en/common.json: „More“, „Import & export“, „From Hevy or Strong“, „Choose CSV file“),
+// und die App nennt den Schritt „Import“.
+const wie = (de) => {
+  const paar = PAARE.find(([d]) => d === de);
+  if (!paar) throw new Error('en.mjs: PAARE hat kein Paar mehr für: ' + de.slice(0, 90));
+  return paar;
+};
+export const PAARE_UMZUG = [
+  // Kopf der Seite
+  wie('<html lang="de">'),
+  ['<title>Von Hevy oder Strong zu GingR | ly-webstudio</title>', '<title>From Hevy or Strong to GingR | ly-webstudio</title>'],
+  ['content="So nimmst du deine Workouts aus Hevy oder Strong mit zu GingR: CSV exportieren, in GingR laden, fertig. Kostenlos, ohne Werbung, auch ohne Konto."',
+    'content="Take your workouts from Hevy or Strong to GingR: export a CSV, import it into GingR, done. Free, no ads, no account needed."'],
+  ['<link rel="canonical" href="https://www.ly-webstudio.de/gingr/umzug/">', '<link rel="canonical" href="https://www.ly-webstudio.de/en/gingr/switch/">'],
+  ['<meta property="og:url" content="https://www.ly-webstudio.de/gingr/umzug/">', '<meta property="og:url" content="https://www.ly-webstudio.de/en/gingr/switch/">'],
+  ['content="Von Hevy oder Strong zu GingR"', 'content="From Hevy or Strong to GingR"'],
+  ['content="Deine Workouts kommen mit. Kostenlos, ohne Werbung, auch ohne Konto."', 'content="Your workouts come with you. Free, no ads, no account needed."'],
+  wie('https://www.ly-webstudio.de/assets/img/gingr-teilen-figur.jpg'),
+  wie('content="Die Muskelfigur aus GingR, Oberkörper orange, Beine grau. Daneben der Satz: Sieh, was du trainiert hast."'),
+  wie('<meta property="og:locale" content="de_DE">'),
+  wie('<meta property="og:locale:alternate" content="en_US">'),
+
+  // Leiste
+  wie('>Zum Inhalt springen</a>'),
+  wie('<a class="marke" href="/gingr/">GingR</a>'),
+  wie('aria-label="Sprache und Laden"'),
+  ['<a class="sprache" href="/en/gingr/switch/" hreflang="en" lang="en" aria-label="English">EN</a>',
+    '<a class="sprache" href="/gingr/umzug/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>'],
+  wie('>Kostenlos laden</a>'),
+  ['href="/gingr/app/?s=umzug"', 'href="/gingr/app/?s=switch"'],
+
+  // Überschrift und Telefon
+  ['<span class="z1">Von Hevy oder Strong</span> <span class="z2">zu&nbsp;GingR.</span>', '<span class="z1">From Hevy or Strong</span> <span class="z2">to&nbsp;GingR.</span>'],
+  ['Deine Workouts kommen mit.<br>Jeder Satz, jedes Gewicht, jeder Rekord.', 'Your workouts come with you.<br>Every set, every weight, every record.'],
+  // Das Telefon ist hier unter dem Rekordsatz abgeschnitten: der Text nennt die Pause nicht, die man nicht sieht.
+  ['alt="Laufendes Workout: Bankdrücken mit Aufwärmsatz und drei abgehakten Sätzen, Satz 3 mit 83,75 kg ist ein Rekord"',
+    'alt="A workout in progress: bench press with a warm-up set and three sets ticked off, set 3 at 83.75 kg is a record"'],
+
+  // Die drei Schritte
+  ['aria-label="Der Umzug in drei Schritten"', 'aria-label="Switching in three steps"'],
+  ['</span> Hol dir GingR.</h2>', '</span> Get GingR.</h2>'],
+  ['<p class="text">Kostenlos, ohne Werbung, auch ohne Konto.</p>', '<p class="text">Free, no ads, no account needed.</p>'],
+  wie('aria-label="QR-Code: öffnet GingR im App Store oder bei Google Play"'),
+  wie('aria-label="Herunterladen"'),
+  ['{{QR:umzug}}', '{{QR:switch}}'],
+  ['ct=umzug', 'ct=switch'],
+  ['utm_source%3Dumzug', 'utm_source%3Dswitch'],
+  wie('>Im App Store laden</a>'),
+  wie('>Bei Google Play laden</a>'),
+  ['</span> Aus der alten App exportieren.</h2>', '</span> Export from your old app.</h2>'],
+  ['In Hevy: <b>Profil&nbsp;› Einstellungen&nbsp;› Export&nbsp;&amp;&nbsp;Import&nbsp;Data&nbsp;› Export&nbsp;Workouts</b>.', 'In Hevy: <b>Profile&nbsp;› Settings&nbsp;› Export&nbsp;&amp;&nbsp;Import&nbsp;Data&nbsp;› Export&nbsp;Workouts</b>.'],
+  ['In Strong: in den Einstellungen die Daten als <b>CSV</b> exportieren.', 'In Strong: open Settings and export your data as <b>CSV</b>.'],
+  ['</span> In GingR laden.</h2>', '</span> Import&nbsp;it into&nbsp;GingR.</h2>'],
+  ['<b>Mehr&nbsp;› Import&nbsp;&amp;&nbsp;Export&nbsp;› Aus&nbsp;Hevy&nbsp;oder&nbsp;Strong&nbsp;› CSV&#8209;Datei&nbsp;wählen</b>. Du siehst vorher, was ankommt. Dieselbe Datei zweimal zu laden schadet nicht.',
+    '<b>More&nbsp;› Import&nbsp;&amp;&nbsp;export&nbsp;› From&nbsp;Hevy&nbsp;or&nbsp;Strong&nbsp;› Choose&nbsp;CSV&nbsp;file</b>. You’ll see a preview before anything is saved. Loading the same file twice does no harm.'],
+  ['>Hakt etwas beim&nbsp;Umzug?</h2>', '>Stuck while switching?</h2>'],
+  ['Schreib an <a href="mailto:support@ly-webstudio.de">support@ly-webstudio.de</a>, am besten mit der Datei.',
+    'Write to <a href="mailto:support@ly-webstudio.de">support@ly-webstudio.de</a>, ideally with the file.'],
+  ['<a class="mehr" href="/gingr/">Mehr über GingR</a>', '<a class="mehr" href="/en/gingr/">More about GingR</a>'],
+
+  // Fuß
+  wie('GingR wird von der ly&#8209;webstudio UG (haftungsbeschränkt) in Berlin entwickelt und betrieben. Geschäftsführer ist Leon&nbsp;Brodersen.'),
+  wie('<li><a href="/impressum.html">Impressum</a></li>'),
+  wie('<li><a href="/gingr/datenschutz/">Datenschutz der App</a></li>'),
+  wie('<li><a href="/agb.html">AGB</a></li>'),
+  wie('<li><a href="/datenschutz.html">Datenschutz der Webseite</a></li>'),
+  wie('<li><a href="/widerruf.html">Widerruf</a></li>'),
+  wie('HRB&nbsp;285808&nbsp;B. Alle Zahlen auf dieser Seite sind Beispieldaten.'),
+  wie('<a class="studio" href="/">'),
+
+  // Die englischen Bilder
+  wie('gingr-1207-'),
+];

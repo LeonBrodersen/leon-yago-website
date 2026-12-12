@@ -2,8 +2,8 @@
  * floor: 2 FAIL left on purpose (48: the muscle shades in the page are worked out per training by the build) · fixed: 48 of 50
  * built: the project · redesign: full · v2.0.0 */
 /* Hallmark · dropped loggen-titel, vergleich-titel · logging now sits in the start field under the page title, and Leon cut the two-weeks comparison down to one line of the list */
-/* GingR-Produktseite: /gingr/ und /en/gingr/ (11.12.2026, ersetzt gingr.css für diese zwei Seiten;
-   /gingr/umzug/ und /en/gingr/switch/ bleiben auf gingr.css).
+/* GingR-Produktseite /gingr/ und /en/gingr/ (11.12.2026) und die Wechsel-Seite /gingr/umzug/ und
+   /en/gingr/switch/ (12.12.2026, ihr Teil steht am Ende). Ersetzt gingr.css.
 
    Die Seite steht in der Welt des GingR-Plakats und des Facebook-Titelbilds: Ingwer #F0942E, schwarze fette
    Schrift, das GRATIS-Schild am Faden, die Bankdrück-Figur der App, große echte Telefone. Felder in Ingwer
@@ -14,8 +14,8 @@
    aus ihr abgeleitet. Inter bleibt für die Zahlen, die auf den App-Bildern mitlaufen.
 
    Gerechnete Kontraste (WCAG 2):
-     tinte #0B0A08 auf ingwer 8,9:1      hell #F6F1E7 auf nacht 17,2:1      grau #A9A297 auf nacht 7,6:1
-     ingwer auf nacht 8,5:1              ruhetag #6F6A60 auf nacht 3,7:1 (nur große fette Schrift)
+     tinte #0B0A08 auf ingwer 8,5:1      hell #F6F1E7 auf nacht 17,2:1      grau #A9A297 auf nacht 7,6:1
+     ingwer auf nacht 8,3:1              ruhetag #6F6A60 auf nacht 3,7:1 (nur große fette Schrift)
 
    Bewegung (gingr.js): das Bild im ersten Telefon ist angehoben wie auf dem Plakat und senkt sich beim
    Scrollen, ein Satz wird abgehakt; die Woche ist angeheftet und spielt Mittwoch und Freitag ab. Ohne
@@ -357,7 +357,8 @@ body.auf-nacht .kopf .knopf { background: var(--ingwer); color: var(--tinte); }
   .held .satz { margin-top: 2.75rem; }
   .laden { margin-top: 1.5rem; }
   .qr { display: none; }
-  .start .tel, .start .ende-tel { grid-area: auto; --b: min(17.5rem, 74vw); position: static; justify-self: center; align-self: auto; margin-top: 2rem; }
+  /* relative statt static: sonst richten sich die Seitentasten nach dem Raster und stehen am Fensterrand. */
+  .start .tel, .start .ende-tel { grid-area: auto; --b: min(17.5rem, 74vw); position: relative; inset: auto; justify-self: center; align-self: auto; margin-top: 2rem; }
   .loggen-tel { order: 2; }
   .takt[data-takt="0"] { grid-area: auto; order: 3; min-height: 0; padding: 2.25rem 0 4.5rem; }
   .start .ende-tel { order: 4; margin-top: 0; }
@@ -423,7 +424,8 @@ body.auf-nacht .kopf .knopf { background: var(--ingwer); color: var(--tinte); }
   .schild.hand { display: block; left: 0; top: 0.75em; width: 1.758em; height: 0.788em; transform-origin: 6.8% 29.8%; }
   .held .satz { margin-top: 3.1rem; font-size: 1.1875rem; }
   .held .laeden { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; width: 100%; }
-  .held .laeden .knopf { width: 100%; padding: 0 0.5rem; font-size: 0.9375rem; }
+  /* Zwei Läden nebeneinander: unter 400 px wird die Schrift mit dem Fenster kleiner, sonst stößt sie an den Rand. */
+  .held .laeden .knopf { width: 100%; padding: 0 0.5rem; font-size: min(0.9375rem, 3.75vw); }
 }
 
 /* Sehr schmale Telefone (320 px): die Leiste passt sonst nicht, und die zwei Läden stehen untereinander. */
@@ -431,8 +433,86 @@ body.auf-nacht .kopf .knopf { background: var(--ingwer); color: var(--tinte); }
   .kopf nav { gap: 0.25rem; }
   .knopf.klein { padding: 0 0.8rem; }
   .held .laeden { grid-template-columns: minmax(0, 1fr); }
+  .held .laeden .knopf { font-size: 0.9375rem; }
   .tage { gap: 0.8rem; }
   .fuss-links { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ------------------------------------------------------- Wechsel-Seite (/gingr/umzug/, /en/gingr/switch/) */
+/* Dieselbe Welt, kürzer. Oben ein Ingwer-Feld mit der Überschrift in zwei Größen wie auf dem Plakat („Deine“
+   klein, „Gym App.“ groß) und dem Telefon, das der Feldrand anschneidet. Darunter die drei Schritte als Zeilen:
+   die Ziffer in Ingwer vor der Überschrift, rechts daneben, was zu tun ist. Aus gingr.js braucht die Seite nur
+   die Leiste und das Erscheinen der Schritte. */
+/* Die Höhe hängt auch am Telefon: in einem hohen, schmalen Fenster stünde es sonst ganz im Feld statt angeschnitten. */
+.wechsel-raster { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--spalte); min-height: min(76svh, 46rem, calc(clamp(6.25rem, 15svh, 9rem) + min(26vw, 23rem) * 1.75)); }
+.wechsel-text { position: relative; z-index: 3; padding-top: clamp(6.5rem, 17svh, 10.5rem); padding-bottom: clamp(3rem, 8svh, 5rem); }
+.wechsel h1 { font-size: clamp(4.25rem, 12.2vw, 11.25rem); line-height: 1; white-space: nowrap; text-wrap: nowrap; }
+.wechsel .z1 { font-size: 0.4em; line-height: 1.1; letter-spacing: -0.028em; }
+.wechsel .satz { margin-top: clamp(2rem, 5.5svh, 3.5rem); }
+.wechsel-bild { position: relative; }
+.wechsel .tel { --b: min(26vw, 23rem); position: absolute; right: 0; top: clamp(6.25rem, 15svh, 9rem); }
+.bewegt .wechsel .tel { animation: steigen 1.2s var(--aus) 0.1s both; }
+@keyframes steigen { from { transform: translateY(12%); } to { transform: none; } }
+
+.wege-feld { --oben: clamp(1rem, 3svh, 2rem); padding-block: var(--oben) clamp(1rem, 3svh, 2rem); }
+.wege { list-style: none; margin: 0; padding: 0; }
+.wege > li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--spalte); align-items: start; padding-block: clamp(2rem, 5.5svh, 3.25rem) clamp(2.25rem, 6.5svh, 3.75rem); }
+/* Der Sprung vom Knopf der Leiste endet so, dass die Kante des schwarzen Feldes schon hinter der Leiste liegt (gingr.js
+   stellt sie bei 34 px um): die Leiste ist dann schwarz wie das Feld darunter. In px, weil auch die 34 in px stehen
+   und der Sprung sonst bei größerer Grundschrift zu kurz käme. */
+.wege > li { scroll-margin-top: calc(30px + var(--oben)); }
+.wege > li + li { border-top: 1px solid var(--linie); }
+.wege h2 { display: grid; grid-template-columns: 1.05em minmax(0, 1fr); font-size: clamp(2.75rem, 5.6vw, 5.25rem); }
+.nr { color: var(--ingwer); }
+.weg-text { display: grid; justify-items: start; gap: 0.85rem; padding-top: 0.55rem; }
+.weg-text .text { max-width: 30rem; }
+.weg-text b { color: var(--hell); font-weight: 700; }
+.weg-text .laden { margin-top: 0.9rem; flex-wrap: wrap; }
+/* Ein schmales Ingwer-Feld schließt die Seite: was tun, wenn etwas hakt, und der Weg zur Produktseite. */
+.hilfe { padding-block: clamp(3.5rem, 9svh, 5.5rem); }
+.hilfe-raster { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--spalte); align-items: end; }
+.hilfe h2 { font-size: clamp(2.75rem, 5.6vw, 5.25rem); }
+.hilfe-text { display: grid; justify-items: start; gap: 0.35rem; padding-bottom: 0.3rem; }
+.hilfe .text { font-weight: 600; text-wrap: balance; }
+.hilfe .text a { white-space: nowrap; }
+.ingwer .mehr { margin-top: 0; color: var(--tinte); text-decoration-color: currentColor; }
+@media (hover: hover) { .ingwer .mehr:hover { color: var(--tinte-weich); } }
+/* Auf Nacht ist der Knopf Ingwer, wie der in der Leiste. */
+.nacht .knopf { background: var(--ingwer); color: var(--tinte); }
+@media (hover: hover) { .nacht .knopf:hover { background: var(--ingwer-hell); } }
+/* Jeder Schritt kommt, sobald er im Bild ist: gingr.js setzt bereit an die Liste und da an die Zeile. */
+.js .wege.bereit > li > * { opacity: 0; transform: translateY(1.5rem); transition: opacity 0.5s ease-out, transform 0.8s var(--aus); }
+.js .wege.bereit > li.da > * { opacity: 1; transform: none; }
+.js .wege.bereit > li.da > .weg-text { transition-delay: 0.12s; }
+@media print { .js .wege.bereit > li > * { opacity: 1; transform: none; } }
+
+@media (max-width: 899px) {
+  .wechsel-raster { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .wechsel-text { padding-top: 5.75rem; padding-bottom: 0; }
+  .wechsel h1 { font-size: 18.4vw; }
+  .wechsel .z1 { font-size: 0.43em; white-space: normal; text-wrap: balance; }
+  .wechsel .satz { margin-top: 1.75rem; font-size: 1.1875rem; }
+  /* Das Telefon steht auf der Kante des Feldes und ist unter dem Rekordsatz abgeschnitten. */
+  .wechsel-bild { justify-self: center; height: calc(min(17.5rem, 74vw) * 1.125); margin-top: 2.5rem; padding-inline: 0.25rem; overflow: clip; }
+  .wechsel .tel { --b: min(17.5rem, 74vw); position: relative; right: auto; top: auto; }
+
+  .wege-feld { --oben: 0.5rem; padding-block: 0.5rem 0.5rem; }
+  .wege > li { grid-template-columns: minmax(0, 1fr); row-gap: 0.9rem; padding-block: 2.25rem 2.5rem; }
+  .wege h2 { display: block; font-size: clamp(2.125rem, 10.6vw, 3.75rem); }
+  .nr { margin-right: 0.12em; }
+  .weg-text { padding-top: 0; }
+  .hilfe { padding-block: 3.25rem 3.5rem; }
+  .hilfe-raster { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
+  .hilfe h2 { font-size: clamp(2.5rem, 10.6vw, 3.75rem); }
+}
+@media (max-width: 599px) {
+  .wege .laden { width: 100%; }
+  .wege .laeden { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; width: 100%; }
+  .wege .laeden .knopf { width: 100%; padding: 0 0.5rem; font-size: min(0.9375rem, 3.75vw); }
+}
+@media (max-width: 359px) {
+  .wege .laeden { grid-template-columns: minmax(0, 1fr); }
+  .wege .laeden .knopf { font-size: 0.9375rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
