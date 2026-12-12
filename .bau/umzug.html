@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Von Hevy oder Strong zu GingR | ly-webstudio</title>
+    <meta name="description" content="So nimmst du deine Workouts aus Hevy oder Strong mit zu GingR: CSV exportieren, in GingR laden, fertig. Kostenlos, ohne Werbung, auch ohne Konto.">
+    <meta name="author" content="ly-webstudio UG (haftungsbeschränkt)">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#F0942E">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="canonical" href="https://www.ly-webstudio.de/gingr/umzug/">
+    <link rel="alternate" hreflang="de" href="https://www.ly-webstudio.de/gingr/umzug/">
+    <link rel="alternate" hreflang="en" href="https://www.ly-webstudio.de/en/gingr/switch/">
+    <link rel="alternate" hreflang="x-default" href="https://www.ly-webstudio.de/en/gingr/switch/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ly-webstudio.de/gingr/umzug/">
+    <meta property="og:title" content="Von Hevy oder Strong zu GingR">
+    <meta property="og:description" content="Deine Workouts kommen mit. Kostenlos, ohne Werbung, auch ohne Konto.">
+    <meta property="og:image" content="https://www.ly-webstudio.de/assets/img/gingr-teilen-figur.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Die Muskelfigur aus GingR, Oberkörper orange, Beine grau. Daneben der Satz: Sieh, was du trainiert hast.">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+
+    <!-- Wie auf der Produktseite: .js heftet die Leiste an, .bewegt erlaubt das Aufsteigen des Telefons und das
+         Erscheinen der drei Schritte. Lädt gingr.js nicht, steht alles fertig da. GSAP braucht diese Seite nicht. -->
+    <script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerHeight>=544)d.classList.add('bewegt')})(document.documentElement)</script>
+    <link rel="preload" href="/fonts/libre-franklin-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/gingr-seite.css?v=20261212">
+    <script src="/gingr.js?v=20261212" defer onerror="document.documentElement.classList.remove('js','bewegt')"></script>
+</head>
+
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="in">
+    <a class="marke" href="/gingr/">GingR</a>
+    <nav aria-label="Sprache und Laden">
+      <a class="sprache" href="/en/gingr/switch/" hreflang="en" lang="en" aria-label="English">EN</a>
+      <a class="knopf klein nur-computer" href="#laden">Kostenlos laden</a>
+      <a class="knopf klein nur-handy" href="/gingr/app/?s=umzug">Kostenlos laden</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+
+  <!-- Die Wechsel-Seite steht in derselben Welt wie die Produktseite (seite.html): oben das Ingwer-Feld mit der
+       Überschrift in zwei Größen und dem Telefon des Plakats, vom Feldrand angeschnitten; darunter die drei
+       Schritte als Zeilen und ein schmales Ingwer-Feld für den Fall, dass etwas hakt. Das Bild ist 01-workout vom 07.12., unbewegt: Sätze, Gewichte und ein Rekord. -->
+  <section class="feld ingwer wechsel" aria-labelledby="titel">
+    <div class="in wechsel-raster">
+      <div class="wechsel-text">
+        <h1 id="titel"><span class="z1">Von Hevy oder Strong</span> <span class="z2">zu&nbsp;GingR.</span></h1>
+        <p class="satz">Deine Workouts kommen mit.<br>Jeder Satz, jedes Gewicht, jeder Rekord.</p>
+      </div>
+      <div class="wechsel-bild">
+        <div class="tel"><i class="taste l1"></i><i class="taste l2"></i><i class="taste l3"></i><i class="taste r1"></i>
+          <div class="schirm">
+            <img src="/assets/img/gingr-1207-workout-990.webp"
+            srcset="/assets/img/gingr-1207-workout-300.webp 300w, /assets/img/gingr-1207-workout-600.webp 600w, /assets/img/gingr-1207-workout-990.webp 990w"
+            sizes="(min-width: 900px) min(26vw, 23rem), 17.5rem" width="300" height="652" fetchpriority="high"
+            alt="Laufendes Workout: Bankdrücken mit Aufwärmsatz und drei abgehakten Sätzen, Satz 3 mit 83,75 kg ist ein Rekord">
+            <i class="insel"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Der Weg in Schritt 3 ist der der App, geprüft am 12.12.2026: Reiter „Mehr“, dort die Zeile „Import &
+       Export“ (more.data, GymApp src/app/(tabs)/more.tsx), darin „Aus Hevy oder Strong“ (more.import,
+       src/app/data.tsx), dann der Knopf „CSV-Datei wählen“ (import.pickFile). Wer etwas davon in der App
+       umbenennt oder verschiebt, ändert es hier und in en.mjs. -->
+  <section class="feld nacht wege-feld" aria-label="Der Umzug in drei Schritten">
+    <div class="in">
+      <ol class="wege" role="list">
+        <li id="laden">
+          <h2><span class="nr" aria-hidden="true">1</span> Hol dir GingR.</h2>
+          <div class="weg-text">
+            <p class="text">Kostenlos, ohne Werbung, auch ohne Konto.</p>
+            <div class="laden">
+              <div class="qr" role="img" aria-label="QR-Code: öffnet GingR im App Store oder bei Google Play">{{QR:umzug}}</div>
+              <ul class="laeden" aria-label="Herunterladen">
+                <li><a class="knopf" href="https://apps.apple.com/app/apple-store/id6799707730?pt=129287475&amp;ct=umzug&amp;mt=8">Im App Store laden</a></li>
+                <li><a class="knopf" href="https://play.google.com/store/apps/details?id=com.lywebstudio.ginger&amp;referrer=utm_source%3Dumzug%26utm_campaign%3Dgingr-app">Bei Google Play laden</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <h2><span class="nr" aria-hidden="true">2</span> Aus der alten App exportieren.</h2>
+          <div class="weg-text">
+            <p class="text">In Hevy: <b>Profil&nbsp;› Einstellungen&nbsp;› Export&nbsp;&amp;&nbsp;Import&nbsp;Data&nbsp;› Export&nbsp;Workouts</b>.</p>
+            <p class="text">In Strong: in den Einstellungen die Daten als <b>CSV</b> exportieren.</p>
+          </div>
+        </li>
+        <li>
+          <h2><span class="nr" aria-hidden="true">3</span> In GingR laden.</h2>
+          <div class="weg-text">
+            <p class="text"><b>Mehr&nbsp;› Import&nbsp;&amp;&nbsp;Export&nbsp;› Aus&nbsp;Hevy&nbsp;oder&nbsp;Strong&nbsp;› CSV&#8209;Datei&nbsp;wählen</b>. Du siehst vorher, was ankommt. Dieselbe Datei zweimal zu laden schadet nicht.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="feld ingwer hilfe" aria-labelledby="hilfe-titel">
+    <div class="in hilfe-raster">
+      <h2 id="hilfe-titel">Hakt etwas beim&nbsp;Umzug?</h2>
+      <div class="hilfe-text">
+        <p class="text">Schreib an <a href="mailto:support@ly-webstudio.de">support@ly-webstudio.de</a>, am besten mit der Datei.</p>
+        <p><a class="mehr" href="/gingr/">Mehr über GingR</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="feld nacht fuss">
+  <div class="in">
+    <div class="fuss-oben">
+      <div class="fuss-marke">
+        <a class="marke" href="/gingr/">GingR</a>
+        <p>GingR wird von der ly&#8209;webstudio UG (haftungsbeschränkt) in Berlin entwickelt und betrieben. Geschäftsführer ist Leon&nbsp;Brodersen.</p>
+      </div>
+      <ul class="fuss-links">
+        <li><a href="/impressum.html">Impressum</a></li>
+        <li><a href="/gingr/datenschutz/">Datenschutz der App</a></li>
+        <li><a href="/agb.html">AGB</a></li>
+        <li><a href="/datenschutz.html">Datenschutz der Webseite</a></li>
+        <li><a href="/widerruf.html">Widerruf</a></li>
+        <li><a href="mailto:support@ly-webstudio.de">support@ly-webstudio.de</a></li>
+      </ul>
+    </div>
+    <div class="fuss-unten">
+      <p>ly&#8209;webstudio UG (haftungsbeschränkt), HRB&nbsp;285808&nbsp;B. Alle Zahlen auf dieser Seite sind Beispieldaten.</p>
+      <a class="studio" href="/">ly&#8209;webstudio</a>
+    </div>
+  </div>
+</footer>
+</body>
+
+</html>

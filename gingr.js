@@ -1,4 +1,5 @@
-/* GingR-Produktseite: /gingr/ und /en/gingr/ (11.12.2026).
+/* GingR-Produktseite: /gingr/ und /en/gingr/ (11.12.2026). Auf der Wechsel-Seite (/gingr/umzug/,
+   /en/gingr/switch/) läuft davon nur die Leiste und das Erscheinen der drei Schritte.
 
    Färbt die Muskelfigur der App so, wie die App es tut, spielt damit eine Beispielwoche ab und lässt die
    App-Bilder in den Telefonen einmal laufen.
@@ -163,6 +164,20 @@
   window.addEventListener('scroll', leisteBald, { passive: true });
   window.addEventListener('resize', leisteBald);
   leiste();
+
+  // Die Wechsel-Seite (/gingr/umzug/, /en/gingr/switch/) hat keine Bühne: dort gilt nur die Leiste, und jeder der
+  // drei Schritte kommt, sobald er im Bild ist. Ohne das hier stehen sie von Anfang an da.
+  if (!document.querySelector('.start')) {
+    var wege = document.querySelectorAll('.wege > li');
+    if (wege.length && !still && wurzel.classList.contains('bewegt') && 'IntersectionObserver' in window) {
+      wege[0].parentNode.classList.add('bereit');
+      var seher = new IntersectionObserver(function (treffer) {
+        treffer.forEach(function (t) { if (t.isIntersecting) { t.target.classList.add('da'); seher.unobserve(t.target); } });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      Array.prototype.forEach.call(wege, function (zeile) { seher.observe(zeile); });
+    }
+    return;
+  }
 
   // Am Handy ist die Reihe der Freunde zum Wischen; dann ist sie auch mit der Tastatur zu erreichen.
   var reihe = document.querySelector('.handys');

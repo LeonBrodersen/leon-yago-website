@@ -2,6 +2,7 @@
 .DS_Store
 # Bau der GingR-Seite: die erzeugte Vorschau und alte Entwürfe bleiben lokal
 .bau/vorschau/
+.bau/adressen.lokal.json
 .bau/entwurf/
 .bau/filme/
 .bau/film.mjs
