@@ -1,2 +1,11 @@
 .idea/
 .DS_Store
+# Bau der GingR-Seite: die erzeugte Vorschau und alte Entwürfe bleiben lokal
+.bau/vorschau/
+.bau/entwurf/
+.bau/filme/
+.bau/film.mjs
+.bau/rundgang.mjs
+.bau/vorschau-test.mjs
+.bau/seite-vor-plakat.html
+.bau/gingr-vor-plakat.js
