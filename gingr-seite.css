@@ -1,0 +1,440 @@
+/* Hallmark · checked: 2026-12-11 · genre: editorial
+ * floor: 2 FAIL left on purpose (48: the muscle shades in the page are worked out per training by the build) · fixed: 48 of 50
+ * built: the project · redesign: full · v2.0.0 */
+/* Hallmark · dropped loggen-titel, vergleich-titel · logging now sits in the start field under the page title, and Leon cut the two-weeks comparison down to one line of the list */
+/* GingR-Produktseite: /gingr/ und /en/gingr/ (11.12.2026, ersetzt gingr.css für diese zwei Seiten;
+   /gingr/umzug/ und /en/gingr/switch/ bleiben auf gingr.css).
+
+   Die Seite steht in der Welt des GingR-Plakats und des Facebook-Titelbilds: Ingwer #F0942E, schwarze fette
+   Schrift, das GRATIS-Schild am Faden, die Bankdrück-Figur der App, große echte Telefone. Felder in Ingwer
+   und in Nacht wechseln sich ab. Auf Ingwer steht nie helle Schrift.
+
+   Schrift: Libre Franklin (variabel, 100 bis 900), Copyright 2020 The Libre Franklin Project Authors,
+   SIL Open Font License 1.1 (fonts/libre-franklin-LIZENZ.txt). Public Sans, die Schrift des Plakats, ist
+   aus ihr abgeleitet. Inter bleibt für die Zahlen, die auf den App-Bildern mitlaufen.
+
+   Gerechnete Kontraste (WCAG 2):
+     tinte #0B0A08 auf ingwer 8,9:1      hell #F6F1E7 auf nacht 17,2:1      grau #A9A297 auf nacht 7,6:1
+     ingwer auf nacht 8,5:1              ruhetag #6F6A60 auf nacht 3,7:1 (nur große fette Schrift)
+
+   Bewegung (gingr.js): das Bild im ersten Telefon ist angehoben wie auf dem Plakat und senkt sich beim
+   Scrollen, ein Satz wird abgehakt; die Woche ist angeheftet und spielt Mittwoch und Freitag ab. Ohne
+   JavaScript und bei „Bewegung reduzieren“ steht alles ruhig da. */
+
+@font-face { font-family: "Libre Franklin"; src: url("/fonts/libre-franklin-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-v20-latin-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-v20-latin-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter Display"; src: url("/fonts/inter-display-latin-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --ingwer: #F0942E;
+  --ingwer-hell: #F6A64C;
+  --tinte: #0B0A08;
+  --tinte-weich: #2A2722;
+  --nacht: #0E0D0B;
+  --hell: #F6F1E7;
+  --grau: #A9A297;
+  --ruhetag: #6F6A60;
+  --linie: #2B2925;
+  --linie-stark: #3A3731;
+  --schirm: #131311;
+  --geraet: #050504;
+  --tipp: rgba(255, 255, 255, 0.28);
+  /* Farben aus den App-Bildern, für die Stücke, die darauf mitlaufen */
+  --app-text: #F2F0EB;
+  --app-grau: #A29D92;
+  --app-punkt: #302D27;
+  --app-karte: #1B1A17;
+  --app-leiste: #1D1C19;
+  --app-spur: #26241F;
+  --app-leiste-rand: #121210;
+
+  --rand: clamp(1.25rem, 4.4vw, 4rem);
+  --kante: 90rem;
+  --leiste: 4.25rem;
+  --spalte: 2rem;
+  --schrift: "Libre Franklin", "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --app-schrift: -apple-system, BlinkMacSystemFont, "Inter Display", "Inter", system-ui, sans-serif;
+  --aus: cubic-bezier(0.19, 1, 0.22, 1);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--nacht);
+  color: var(--hell);
+  font: 500 1.0625rem/1.5 var(--schrift);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ingwer); outline-offset: 3px; border-radius: 4px; }
+.ingwer :focus-visible { outline-color: var(--tinte); }
+::selection { background: var(--ingwer); color: var(--tinte); }
+.ingwer ::selection { background: var(--tinte); color: var(--ingwer); }
+h1, h2 { margin: 0; font-weight: 800; letter-spacing: -0.033em; line-height: 0.94; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0; }
+.skip { position: absolute; left: -9999px; top: 0.5rem; z-index: 30; padding: 0.625rem 0.875rem; background: var(--tinte); color: var(--hell); }
+.skip:focus { left: var(--rand); }
+.vorrat { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Ein Feld ist eine volle Farbfläche, sein Inhalt hält die Kante der Seite. */
+.feld { position: relative; overflow: clip; }
+.ingwer { background: var(--ingwer); color: var(--tinte); }
+.nacht { background: var(--nacht); color: var(--hell); }
+.in { width: 100%; max-width: var(--kante); margin-inline: auto; padding-inline: var(--rand); }
+.satz { font-weight: 600; font-size: clamp(1.25rem, 2.1vw, 1.9rem); line-height: 1.3; letter-spacing: -0.012em; }
+.text { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; }
+.nacht .text { color: var(--grau); }
+
+/* ------------------------------------------------------------------ Kopf */
+/* Ohne JavaScript liegt die Leiste oben auf dem ersten Feld. Mit JavaScript ist sie angeheftet und nimmt die
+   Farbe des Feldes, über dem sie liegt (gingr.js setzt auf-nacht). */
+.kopf { position: absolute; inset: 0 0 auto; z-index: 20; color: var(--tinte); }
+.js .kopf { position: fixed; background: var(--ingwer); transition: background-color 0.25s, color 0.25s; }
+.kopf .in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--leiste); }
+.marke { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 800; font-size: 1.75rem; line-height: 1; letter-spacing: -0.033em; color: inherit; text-decoration: none; }
+.kopf nav { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; }
+.sprache { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; color: inherit; text-decoration: none; }
+@media (hover: hover) { .sprache:hover { text-decoration: underline; } }
+body.auf-nacht .kopf { background: var(--nacht); color: var(--hell); }
+body.auf-nacht .kopf :focus-visible { outline-color: var(--ingwer); }
+.kopf :focus-visible { outline-color: var(--tinte); }
+
+/* ----------------------------------------------------------------- Knöpfe */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.25rem; padding: 0 1.5rem; border-radius: 0.625rem;
+  background: var(--tinte); color: var(--hell);
+  font: 700 1.0625rem/1 var(--schrift); text-decoration: none; white-space: nowrap;
+  transition: background-color 0.2s, transform 0.5s var(--aus);
+}
+@media (hover: hover) { .knopf:hover { background: var(--tinte-weich); transform: translateY(-2px); } }
+.knopf:active { transform: translateY(0) scale(0.98); }
+.knopf.klein { min-height: 2.75rem; padding: 0 1.15rem; font-size: 1rem; }
+body.auf-nacht .kopf .knopf { background: var(--ingwer); color: var(--tinte); }
+@media (hover: hover) { body.auf-nacht .kopf .knopf:hover { background: var(--ingwer-hell); } }
+.nur-handy { display: none; }
+
+/* ----------------------------------------------------------------- Telefon */
+/* Das Telefon des Plakats: flach und schwarz. Alle Maße hängen an seiner Breite --b; die Fläche innen hat
+   genau das Seitenverhältnis des App-Bildes (1320 × 2868). */
+.tel {
+  --b: 18rem;
+  position: relative; flex: none; width: var(--b); height: calc(var(--b) * 2.0897);
+  padding: calc(var(--b) * 0.0352); border-radius: calc(var(--b) * 0.1574); background: var(--geraet);
+}
+.taste { position: absolute; width: calc(var(--b) * 0.0149); background: var(--geraet); border-radius: calc(var(--b) * 0.0065); }
+.taste.l1 { left: calc(var(--b) * -0.0092); top: 15.5%; height: 4.9%; }
+.taste.l2 { left: calc(var(--b) * -0.0092); top: 23.5%; height: 8.9%; }
+.taste.l3 { left: calc(var(--b) * -0.0092); top: 34.1%; height: 8.9%; }
+.taste.r1 { right: calc(var(--b) * -0.0092); top: 25.7%; height: 12.9%; }
+.schirm { position: relative; width: 100%; height: 100%; border-radius: calc(var(--b) * 0.1222); overflow: hidden; background: var(--schirm); isolation: isolate; }
+.schirm img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hub, .blatt { position: absolute; inset: 0; }
+.insel { position: absolute; z-index: 4; left: 50%; top: calc(var(--b) * 0.0231); width: calc(var(--b) * 0.2657); height: calc(var(--b) * 0.0778); margin-left: calc(var(--b) * -0.13285); background: var(--geraet); border-radius: 99px; }
+/* Solange das Bild angehoben ist, deckt ein Streifen die Zeile unter der Insel ab. */
+.maske { display: none; position: absolute; z-index: 3; inset: 0 0 auto; height: calc(var(--b) * 0.115); background: var(--schirm); }
+
+/* ------------------------------------------------------------------ Figur */
+/* Zwei Figuren, vorn und hinten, wie auf Home. Die Farben je Muskel setzt das HTML oder gingr.js. */
+.figuren { display: flex; justify-content: center; gap: clamp(0.25rem, 1.5vw, 1.5rem); height: 100%; min-height: 0; }
+.figur { display: block; flex: 0 1 auto; height: 100%; width: auto; max-width: 48%; aspect-ratio: 652.9 / 1268.7; overflow: visible; }
+
+/* ------------------------------------------------------- 1 Start: Plakat und Loggen */
+.start-raster { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--spalte); padding-bottom: 1.25rem; }
+.held { grid-area: 1 / 1; position: relative; z-index: 3; min-height: 100vh; min-height: 100svh; padding-top: clamp(6.5rem, 17svh, 10.5rem); padding-bottom: 2.5rem; }
+.held h1 { font-size: clamp(4.25rem, 12.2vw, 11.25rem); line-height: 1; white-space: nowrap; text-wrap: nowrap; }
+.z1 { display: block; font-size: 0.636em; line-height: 1.02; }
+.z2 { display: block; line-height: 1.02; }
+.bank { display: inline-block; width: 1.367em; height: 1.046em; margin-left: 0.56em; margin-bottom: -0.02em; vertical-align: baseline; }
+.haken { position: relative; display: inline-block; }
+/* Das Schild hängt am Stamm des letzten p. Seine Maße sind die des Titelbilds, in em der Überschrift. */
+.schild { position: absolute; left: 0; top: 0.365em; width: 3.455em; height: 1.429em; overflow: visible; pointer-events: none; transform-origin: 3.4% 48%; }
+.schild.hand { display: none; }
+.bewegt .schild { animation: pendel 2.4s ease-in-out 0.3s both; }
+@keyframes pendel {
+  0% { transform: rotate(8deg); } 22% { transform: rotate(-4.5deg); } 44% { transform: rotate(2.6deg); }
+  64% { transform: rotate(-1.4deg); } 82% { transform: rotate(0.6deg); } 100% { transform: rotate(0deg); }
+}
+.held .satz { margin-top: clamp(2.25rem, 6.5svh, 4rem); }
+.laden { display: flex; align-items: flex-end; gap: 1.25rem; margin-top: clamp(1.75rem, 5svh, 3rem); }
+.qr { flex: none; width: clamp(7rem, 17svh, 9.5rem); padding: 0.6rem; background: var(--hell); }
+.qr svg { display: block; width: 100%; height: auto; }
+.laeden { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+
+.takt { display: grid; gap: 1.75rem; align-content: center; }
+.takt .text { max-width: 31rem; }
+.takt h2 { font-size: clamp(2.75rem, 7.2vw, 6.5rem); }
+.takt[data-takt="0"] { grid-area: 2 / 1; min-height: 92svh; }
+.takt[data-takt="1"] { grid-area: 3 / 1; min-height: 100svh; }
+
+/* Das Telefon steht zuerst wie auf dem Plakat unten im Bild und ist vom Fensterrand angeschnitten. Beim Scrollen
+   steigt es, bleibt unter der Leiste stehen und begleitet die Absätze. Die zweite Angabe im Abstand sorgt dafür,
+   dass am Anfang nie mehr als 72 % von ihm zu sehen sind (solange ist das Bild darin angehoben). */
+.start .tel {
+  --b: min(28.5vw, 26rem, calc((100svh - 6.5rem) / 2.0897));
+  justify-self: end; align-self: start; position: sticky; top: 5.25rem;
+  margin-top: max(58svh, calc(100svh - 0.72 * var(--b) * 2.0897));
+}
+.loggen-tel { grid-area: 1 / 2 / 3 / 3; }
+.start .ende-tel { grid-area: 3 / 2; position: static; align-self: center; margin-top: 0; }
+.bewegt .loggen-tel .hub { transform: translateY(-21.3%); }
+.bewegt .loggen-tel .maske { display: block; }
+/* Mit Bewegung liegen beide Telefone übereinander; vom zweiten ist nur das Bild zu sehen, und das schiebt sich
+   wie in der App von unten über das Workout. */
+@media (min-width: 900px) {
+  .bewegt .loggen-tel, .bewegt .start .ende-tel {
+    grid-area: 1 / 2 / 4 / 3; position: sticky; align-self: start;
+    margin-top: max(58svh, calc(100svh - 0.72 * var(--b) * 2.0897));
+  }
+  .bewegt .ende-tel { background: none; pointer-events: none; }
+  .bewegt .ende-tel .schirm { background: none; }
+  .bewegt .ende-tel .taste { display: none; }
+  .bewegt .ende-tel .blatt { transform: translateY(101%); }
+}
+
+/* ------------------------------------------------------- 2 Die Woche */
+/* Grundform (ohne Bewegung): die vier Schritte stehen untereinander, die Figur zeigt den Endstand der Woche und
+   bleibt beim Lesen stehen. */
+.woche-raster {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start;
+  column-gap: var(--spalte); padding-block: clamp(6rem, 15svh, 9rem);
+}
+.woche-text { display: grid; gap: clamp(1.75rem, 4.5svh, 2.75rem); align-content: center; }
+.schritte { display: grid; gap: clamp(3rem, 9svh, 5rem); }
+.schritt { display: grid; gap: 1.5rem; align-content: start; }
+.schritt h2 { font-size: clamp(2.75rem, 5.9vw, 5.5rem); }
+.schritt .text { max-width: 30rem; }
+/* Die Woche als Zeile: ein Trainingstag wird orange (--da läuft von 0 nach 1), ein Ruhetag bleibt grau. */
+.tage { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(0.9rem, 1.6vw, 1.5rem); font-weight: 800; font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1; letter-spacing: -0.02em; color: var(--ruhetag); }
+.tage .an { color: color-mix(in oklab, var(--ingwer) calc(var(--da, 1) * 100%), var(--ruhetag)); }
+.woche-bild { position: sticky; top: 6rem; height: min(calc(100svh - 8rem), 46rem); min-height: 0; }
+/* Bühne (html.bewegt): einen Bildschirm hoch und von gingr.js angeheftet, die Schritte liegen übereinander. */
+.bewegt .woche { height: 100vh; height: 100svh; min-height: 38rem; }
+.bewegt .woche-raster { height: 100%; align-items: center; padding-block: 5.75rem 2.25rem; }
+.bewegt .schritte { gap: 0; }
+.bewegt .schritt { grid-area: 1 / 1; }
+.bewegt .schritt:not(:first-child) { visibility: hidden; opacity: 0; }
+.bewegt .woche-bild { position: static; height: 100%; max-height: 48rem; }
+/* Bis gingr.js die Woche auf ihren Anfang gestellt hat, bleibt die Figur unsichtbar, sonst blitzt der Endstand
+   auf. Kommt das Skript nie an, zeigt die Regel nach vier Sekunden den Endstand. */
+.woche-bild { transition: opacity 0.3s; }
+.bewegt .woche:not(.bereit) .woche-bild { opacity: 0; animation: doch 0.01s 4s forwards; }
+@keyframes doch { to { opacity: 1; } }
+
+/* ------------------------------------------------------- 3 Freunde */
+.freunde { padding-top: clamp(6rem, 14svh, 8.5rem); }
+.freunde-kopf { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--spalte); align-items: end; }
+.freunde h2 { font-size: clamp(2.75rem, 6.6vw, 6rem); }
+.freunde .satz { max-width: 17em; padding-bottom: 0.3em; }
+/* Die Reihe ist niedriger als die Telefone: der untere Rand des Feldes schneidet sie an. */
+.handys { display: flex; justify-content: space-between; gap: 2rem; margin-top: clamp(3rem, 8svh, 4.5rem); height: min(58svh, 34rem); }
+.handys .tel { --b: clamp(15rem, 25.5vw, 23.5rem); }
+
+/* ------------------------------------------------------- Lebendige Handy-Bilder */
+/* Über jedem App-Bild liegt eine Ebene, genau so groß wie das Bild. Darin liegen Stücke desselben Bildes, die
+   sich bewegen, Decken in der Farbe des Grunds und wenige Zahlen. Ohne JavaScript und bei reduzierter Bewegung
+   bleibt die Ebene aus, dann steht das unveränderte Bild da. */
+.ebene { display: none; }
+.lebt .ebene {
+  display: block; position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1320 / 2868; translate: -50% 0;
+  container-type: size; pointer-events: none; z-index: 2; --grund: var(--schirm);
+}
+.lage { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%); }
+.stueck {
+  background-image: var(--bild); background-repeat: no-repeat;
+  background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
+  background-position: calc(var(--sx, var(--x)) * 100% / (100 - var(--w))) calc(var(--sy, var(--y)) * 100% / (100 - var(--h)));
+}
+.lage > .stueck { position: absolute; inset: 0; }
+.decke { background-color: var(--grund); overflow: hidden; }
+.ebene .zahl {
+  display: flex; align-items: center; background-color: var(--grund); color: var(--app-text); white-space: nowrap; line-height: 1;
+  font-family: var(--app-schrift); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+}
+
+/* Training (01-workout) */
+.nr3 { display: grid; place-items: center; color: var(--app-grau); font: 500 1cqh/1 var(--app-schrift); }
+.gewicht3 { filter: grayscale(1) brightness(1.17); }
+.ring3 { border-radius: 50%; box-shadow: 0 0 0 0.35cqh var(--ingwer); opacity: 0; }
+.finger { border-radius: 50%; background: var(--tipp); opacity: 0; }
+.punkt4 { display: grid; place-items: center; }
+.punkt4 i { width: 70.4%; aspect-ratio: 1; border-radius: 50%; background: var(--app-punkt); }
+.ebene .uhr { letter-spacing: -0.01em; }
+.linie { background: linear-gradient(var(--app-leiste-rand) 0 10.4%, var(--app-leiste) 10.4%); }
+.linie i { position: absolute; left: 0.2%; top: 13.4%; width: 99.4%; height: 61.5%; border-radius: 1cqh; background: var(--ingwer); transform-origin: 0 50%; }
+.ebene .satznr { color: var(--app-grau); font-weight: 400; padding-left: 0.1cqh; }
+
+/* Freunde, Tauziehen, Gruppe, Home */
+.ebene i, .ebene b { font-style: normal; }
+.puls { border-radius: 50%; box-shadow: 0 0 0 0.24cqh var(--ingwer); opacity: 0; }
+.daumen { border-radius: 50%; }
+.seil { background-color: var(--grund); --p: 0.5; --dick: 0.207cqh; --knopf: 1.043cqh; --ring: 0.19cqh; }
+.seil.gross { --dick: 0.3145cqh; --knopf: 2.017cqh; --ring: 0.29cqh; }
+.seil i { position: absolute; left: 0; right: 0; top: 50%; height: var(--dick); translate: 0 -50%; border-radius: 1cqh; background: linear-gradient(90deg, var(--ingwer) calc(var(--p) * 100%), var(--app-text) 0); }
+.seil b { position: absolute; top: 50%; left: calc(var(--p) * 100%); height: var(--knopf); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--grund); box-shadow: inset 0 0 0 var(--ring) var(--app-text); }
+.abz { overflow: visible; border-radius: 50%; }
+.fuell { border-radius: 1cqh 0 0 1cqh; }
+.fuell i { position: absolute; inset: 0; border-radius: 1cqh; background: var(--ingwer); transform-origin: 0 50%; }
+.balken { border-radius: 1cqh; }
+.balken i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--f) * 100%); border-radius: 1cqh; background: var(--app-text); transform-origin: 0 50%; }
+
+/* Training fertig (02-ende) */
+.dukg { position: absolute; left: 22%; top: 43.4%; width: 56%; height: 9.6%; justify-content: center; font-weight: 600; }
+
+/* ------------------------------------------------------- 4 Kostenlos */
+.frei { padding-block: clamp(6rem, 15svh, 9rem) clamp(3.5rem, 9svh, 5.5rem); }
+.frei h2 { font-size: clamp(2.75rem, 6.6vw, 6rem); }
+.zahlen { margin: clamp(3rem, 8svh, 5rem) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--linie-stark); }
+.zahlen > div { display: flex; flex-direction: column; padding: 2rem 2rem 0 0; }
+.zahlen > div + div { padding-left: 2rem; border-left: 1px solid var(--linie); }
+.zahlen .gross { order: -1; margin: 0; font-weight: 800; font-size: clamp(5rem, 13vw, 12rem); line-height: 0.9; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.zahlen .wir .gross { color: var(--ingwer); }
+.zahlen dt { margin-top: 1.25rem; font-weight: 700; font-size: clamp(1.1875rem, 1.6vw, 1.4375rem); line-height: 1.25; }
+.zahlen .klein { margin: 0.5rem 0 0; max-width: 22em; color: var(--grau); }
+.frei-fuss { margin-top: clamp(3rem, 8svh, 5rem); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--spalte); align-items: end; }
+.frei-fuss .text { max-width: 34rem; }
+.mehr { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 0.75rem; font-weight: 700; font-size: clamp(1.125rem, 1.5vw, 1.375rem); color: var(--hell); text-decoration-color: var(--ingwer); }
+@media (hover: hover) { .mehr:hover { color: var(--ingwer); } }
+.quelle { color: var(--grau); font-size: 0.9375rem; padding-bottom: 0.6rem; }
+
+/* ------------------------------------------------------- 5 Außerdem dabei */
+/* Ein Absatz in der Schrift des Plakats: die Überschrift in Ingwer, dahinter die Liste in einem Zug. */
+.dabei { padding-block: 0 clamp(6rem, 15svh, 9rem); }
+.dabei-satz { padding-top: clamp(3rem, 8svh, 5rem); border-top: 2px solid var(--linie-stark); font-weight: 800; font-size: clamp(1.5rem, 3.1vw, 2.75rem); line-height: 1.16; letter-spacing: -0.03em; }
+.dabei h2 { display: inline; font-size: inherit; line-height: inherit; letter-spacing: inherit; color: var(--ingwer); }
+.dabei-liste { display: inline; list-style: none; margin: 0; padding: 0; }
+.dabei-liste li { display: inline; }
+.dabei-liste li:nth-child(even) { color: var(--grau); }
+
+/* ------------------------------------------------------- 6 Schluss */
+.schluss-raster {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; column-gap: var(--spalte);
+  min-height: 100vh; min-height: 100svh; padding-block: clamp(6rem, 13svh, 8rem) clamp(3rem, 8svh, 5rem);
+}
+.schluss-text { display: grid; justify-items: start; gap: clamp(1.5rem, 4svh, 2.25rem); }
+.schluss h2 { font-size: clamp(3.5rem, 10.4vw, 9.75rem); line-height: 0.92; }
+.schluss .laden { margin-top: 0; }
+.schluss-bild { justify-self: end; }
+.schluss .tel { --b: min(21rem, 27vw, calc((100svh - 11rem) / 2.0897)); }
+/* Unter der Tab-Leiste der App schaut auf dem Bild eine angeschnittene Zeile hervor; ein Streifen in der Farbe
+   ihrer Karte nimmt sie weg. */
+.schluss-bild .schirm::after { content: ""; position: absolute; inset: auto 2.4% 0; height: 2.45%; background: var(--app-karte); z-index: 1; }
+
+/* ------------------------------------------------------- Fuß */
+.fuss { padding: clamp(2.5rem, 6svh, 3.75rem) 0 1.25rem; }
+.fuss-oben { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; column-gap: var(--spalte); }
+.fuss-marke { display: grid; justify-items: start; gap: 0.5rem; max-width: 33rem; }
+.fuss-marke p { color: var(--grau); font-size: 1rem; }
+.fuss-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, auto); justify-content: start; column-gap: var(--spalte); font-size: 1rem; }
+.fuss-links a, .studio { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--hell); text-decoration: none; }
+@media (hover: hover) { .fuss-links a:hover { text-decoration: underline; text-decoration-color: var(--ingwer); } .studio:hover { color: var(--ingwer); } }
+.fuss-unten {
+  margin-top: clamp(1.75rem, 4svh, 2.75rem); padding-top: 0.5rem; border-top: 1px solid var(--linie);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem;
+  color: var(--grau); font-size: 0.9375rem;
+}
+.studio { font-weight: 800; font-size: 1.125rem; line-height: 1; letter-spacing: -0.033em; transition: color 0.2s; }
+
+/* ------------------------------------------------------- Handy und Tablet (unter 900 px) */
+@media (max-width: 899px) {
+  :root { --leiste: 4rem; }
+  .nur-computer { display: none; }
+  .nur-handy { display: inline-flex; }
+  .marke { font-size: 1.5rem; }
+  .kopf nav { gap: 0.5rem; }
+
+  /* Start: Überschrift, Satz, Läden, Telefon, sein Absatz, zweites Telefon, sein Absatz. */
+  .start-raster { grid-template-columns: minmax(0, 1fr); padding-bottom: 4.5rem; }
+  .held { grid-area: auto; order: 1; min-height: 0; padding-top: 5.25rem; padding-bottom: 0; }
+  .held h1 { font-size: 14.5vw; }
+  .held .satz { margin-top: 2.75rem; }
+  .laden { margin-top: 1.5rem; }
+  .qr { display: none; }
+  .start .tel, .start .ende-tel { grid-area: auto; --b: min(17.5rem, 74vw); position: static; justify-self: center; align-self: auto; margin-top: 2rem; }
+  .loggen-tel { order: 2; }
+  .takt[data-takt="0"] { grid-area: auto; order: 3; min-height: 0; padding: 2.25rem 0 4.5rem; }
+  .start .ende-tel { order: 4; margin-top: 0; }
+  .takt[data-takt="1"] { grid-area: auto; order: 5; min-height: 0; padding: 2.25rem 0 0; }
+  .takt { gap: 0.9rem; max-width: none; }
+  .takt h2, .schritt h2, .freunde h2, .frei h2 { font-size: clamp(2.75rem, 11.6vw, 4rem); }
+
+  .woche-raster { grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; padding-block: 4.5rem 3.5rem; }
+  .woche-text { display: contents; }
+  .schritte { grid-row: 1; gap: 2.75rem; }
+  .schritt { gap: 0.9rem; }
+  .woche-bild { grid-row: 2; position: static; height: 22rem; }
+  .tage { grid-row: 3; justify-content: center; gap: 1.1rem; font-size: 1.375rem; }
+  .bewegt .woche { min-height: 34rem; }
+  .bewegt .woche-raster { grid-template-rows: auto minmax(0, 1fr) auto; row-gap: 1.25rem; padding-block: 5rem 1.5rem; }
+  .bewegt .woche-bild { height: 100%; max-height: none; }
+
+  .freunde { padding-top: 4.5rem; }
+  .freunde-kopf { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; }
+  .freunde .satz { padding-bottom: 0; }
+  /* Eine Reihe zum Wischen, das nächste Telefon schaut schon herein. */
+  .handys {
+    justify-content: flex-start; gap: 1rem; height: 26rem; margin-top: 2.5rem;
+    margin-inline: calc(-1 * var(--rand)); padding-inline: var(--rand); scroll-padding-inline: var(--rand);
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .handys::-webkit-scrollbar { display: none; }
+  .handys .tel { --b: 15.5rem; scroll-snap-align: start; }
+
+  .frei { padding-block: 4.5rem 3rem; }
+  .zahlen { grid-template-columns: minmax(0, 1fr); margin-top: 2.5rem; }
+  .zahlen > div, .zahlen > div + div { padding: 1.5rem 0 1.75rem; border-left: 0; }
+  .zahlen > div + div { border-top: 1px solid var(--linie); }
+  .zahlen .gross { font-size: clamp(5rem, 27vw, 8rem); }
+  .frei-fuss { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; margin-top: 1.5rem; }
+  .quelle { padding-bottom: 0; }
+  .dabei { padding-bottom: 4.5rem; }
+  .dabei-satz { padding-top: 2.5rem; line-height: 1.2; }
+
+  /* Schluss: ein Knopf, darunter die zwei Läden als schlichte Links. Der Knopf der Leiste macht solange Platz.
+     Das Telefon steht auf der Kante und ist dort abgeschnitten, wo auf dem Bild die Karte „Diese Woche“ endet. */
+  .schluss-raster { grid-template-columns: minmax(0, 1fr); align-items: start; row-gap: 2.5rem; min-height: 0; padding-block: 6.5rem 0; }
+  .schluss h2 { font-size: clamp(3.5rem, 17vw, 6rem); }
+  .schluss .laden { flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
+  .schluss .laeden { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .schluss .laeden .knopf { min-height: 2.75rem; padding: 0; border-radius: 0; background: none; color: var(--tinte); font-weight: 600; text-decoration: underline; }
+  .schluss-bild { justify-self: center; height: calc(min(64vw, 17rem) * 1.52); overflow: clip; }
+  .schluss .tel { --b: min(64vw, 17rem); }
+  body.am-schluss .kopf .nur-handy { visibility: hidden; }
+
+  .fuss-oben { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; }
+  .fuss-links { column-gap: 2rem; }
+  .fuss-unten { padding-top: 1rem; }
+}
+
+/* Handy (unter 600 px): die Überschrift steht dreizeilig und groß wie auf dem Plakat, das Schild hängt unter „App.“ */
+@media (max-width: 599px) {
+  .held h1 { font-size: 27vw; white-space: normal; text-wrap: wrap; }
+  .z1 { line-height: 1.1; }
+  .z2 { line-height: 0.96; }
+  .um { display: block; }
+  .schild { display: none; }
+  .schild.hand { display: block; left: 0; top: 0.75em; width: 1.758em; height: 0.788em; transform-origin: 6.8% 29.8%; }
+  .held .satz { margin-top: 3.1rem; font-size: 1.1875rem; }
+  .held .laeden { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; width: 100%; }
+  .held .laeden .knopf { width: 100%; padding: 0 0.5rem; font-size: 0.9375rem; }
+}
+
+/* Sehr schmale Telefone (320 px): die Leiste passt sonst nicht, und die zwei Läden stehen untereinander. */
+@media (max-width: 359px) {
+  .kopf nav { gap: 0.25rem; }
+  .knopf.klein { padding: 0 0.8rem; }
+  .held .laeden { grid-template-columns: minmax(0, 1fr); }
+  .tage { gap: 0.8rem; }
+  .fuss-links { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knopf, .kopf, .studio { transition: none; }
+}

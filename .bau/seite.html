@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>GingR: Sieh, was du trainiert hast | Kostenlose Trainings-App für iPhone und Android</title>
+    <meta name="description" content="GingR ist die kostenlose Trainings-App fürs Gym, ohne Abo und ohne Werbung. Jeder Satz färbt deine Muskeln, jede Woche steht neben der letzten, und du siehst, wer von deinen Freunden vorn liegt. Für iPhone und Android.">
+    <meta name="author" content="ly-webstudio UG (haftungsbeschränkt)">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#F0942E">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="canonical" href="https://www.ly-webstudio.de/gingr/">
+    <link rel="alternate" hreflang="de" href="https://www.ly-webstudio.de/gingr/">
+    <link rel="alternate" hreflang="en" href="https://www.ly-webstudio.de/en/gingr/">
+    <link rel="alternate" hreflang="x-default" href="https://www.ly-webstudio.de/gingr/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ly-webstudio.de/gingr/">
+    <meta property="og:title" content="GingR: Sieh, was du trainiert hast.">
+    <meta property="og:description" content="Kostenlose Trainings-App fürs Gym, ohne Abo und ohne Werbung. Jeder Satz färbt deine Muskeln, und du siehst, wer von deinen Freunden vorn liegt.">
+    <meta property="og:image" content="https://www.ly-webstudio.de/assets/img/gingr-teilen-figur.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Die Muskelfigur aus GingR, Oberkörper orange, Beine grau. Daneben der Satz: Sieh, was du trainiert hast.">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+
+    <!-- Steht vor dem ersten Bild fest: .js heftet die Leiste an, mit Bewegung (.bewegt) ist das Bild im ersten Telefon
+         angehoben wie auf dem Plakat und die Woche eine Bühne, die gingr.js bespielt. Ohne (Bewegung reduziert, sehr
+         flaches Fenster, ein Skript lädt nicht) steht alles ruhig untereinander da. -->
+    <script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerHeight>=544)d.classList.add('bewegt')})(document.documentElement)</script>
+    <link rel="preload" href="/fonts/libre-franklin-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/gingr-seite.css?v=20261211">
+    <script src="/assets/vendor/gsap.min.js?v=20261211" defer onerror="document.documentElement.classList.remove('bewegt')"></script>
+    <script src="/assets/vendor/ScrollTrigger.min.js?v=20261211" defer onerror="document.documentElement.classList.remove('bewegt')"></script>
+    <script src="/gingr.js?v=20261211" defer onerror="document.documentElement.classList.remove('bewegt')"></script>
+</head>
+
+<body>
+<!-- Die Körperfigur der App (GymApp src/components/charts/body-paths.ts, männlich, vorn und hinten),
+     abgeleitet von react-native-body-highlighter v3.2.0, Copyright (c) 2022 ELABBASSI Hicham, MIT License.
+     Jede Muskelform nimmt ihre Farbe aus einer Variablen --r0, --r1 … der Figur, die sie zeigt. Im HTML
+     steht der Endstand jeder Figur, gingr.js färbt von dort aus. -->
+<svg class="vorrat" width="0" height="0" aria-hidden="true" focusable="false">{{SYMBOLE}}</svg>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="in">
+    <a class="marke" href="/gingr/">GingR</a>
+    <nav aria-label="Sprache und Laden">
+      <a class="sprache" href="/en/gingr/" hreflang="en" lang="en" aria-label="English">EN</a>
+      <a class="knopf klein nur-computer" href="#laden">Kostenlos laden</a>
+      <a class="knopf klein nur-handy" href="/gingr/app/?s=webseite">Kostenlos laden</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+
+  <!-- Die Welt des Plakats und des Facebook-Titelbilds (gingr-poster): Ingwer, schwarze fette Schrift, das
+       GRATIS-Schild am Faden, die Bankdrück-Figur der App, ein großes Telefon. Das Telefon ist am Computer
+       angeheftet und begleitet die zwei Absätze zum Loggen; mit Bewegung schiebt sich „Training fertig“ wie in
+       der App von unten über das Workout. Am Handy stehen Telefon und Absatz untereinander.
+       Die Bankdrück-Figur: GymApp, Übung bench-press, gezeichnet mit gingr-poster/build/exfig.mts (Tinte). -->
+  <section class="feld ingwer start" aria-labelledby="titel">
+    <div class="in start-raster">
+      <div class="held">
+        <h1 id="titel" aria-label="Deine Gym App."><span class="z1">Deine{{BANK}}</span><span class="z2">Gym <span class="um">Ap<span class="haken">p<svg class="schild" viewBox="788 250 532 220" aria-hidden="true" focusable="false"><path d="M806 356 C812 392 872 390 962 366" fill="none" stroke="var(--tinte)" stroke-width="4.4" stroke-linecap="round"/><g transform="translate(940 370) rotate(-10) scale(2.7) translate(0 -23)"><path fill="var(--tinte)" fill-rule="evenodd" d="M20 0 H128 Q132 0 132 4 V42 Q132 46 128 46 H20 L1.2 24.6 Q0 23 1.2 21.4 Z M20.2 23 A4.2 4.2 0 1 0 11.8 23 A4.2 4.2 0 1 0 20.2 23 Z"/><text x="78" y="32.6" font-size="24" font-weight="900" text-anchor="middle" fill="var(--ingwer)" letter-spacing="0.3">GRATIS</text></g></svg><svg class="schild hand" viewBox="85.6 132 116 52" aria-hidden="true" focusable="false"><path d="M93.5 147.5 C95 155 101 160 107.5 162.8" fill="none" stroke="var(--tinte)" stroke-width="1.1" stroke-linecap="round"/><g transform="translate(102 164) rotate(-10) scale(0.75) translate(0 -23)"><path fill="var(--tinte)" fill-rule="evenodd" d="M20 0 H128 Q132 0 132 4 V42 Q132 46 128 46 H20 L1.2 24.6 Q0 23 1.2 21.4 Z M20.2 23 A4.2 4.2 0 1 0 11.8 23 A4.2 4.2 0 1 0 20.2 23 Z"/><text x="78" y="32.6" font-size="24" font-weight="900" text-anchor="middle" fill="var(--ingwer)" letter-spacing="0.3">GRATIS</text></g></svg></span>.</span></span></h1>
+        <p class="satz">Kostenlos, ohne Werbung, ohne Abo.<br>Für dich und deine Freunde.</p>
+        <div class="laden">
+          <div class="qr" role="img" aria-label="QR-Code: öffnet GingR im App Store oder bei Google Play">{{QR}}</div>
+          <ul class="laeden" aria-label="Herunterladen">
+            <li><a class="knopf" href="https://apps.apple.com/app/apple-store/id6799707730?pt=129287475&amp;ct=webseite&amp;mt=8">Im App Store laden</a></li>
+            <li><a class="knopf" href="https://play.google.com/store/apps/details?id=com.lywebstudio.ginger&amp;referrer=utm_source%3Dwebseite%26utm_campaign%3Dgingr-app">Bei Google Play laden</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="takt" data-takt="0">
+        <h2>Ein Tipp pro&nbsp;Satz.</h2>
+        <p class="text">Grau steht da, was du letztes Mal geschafft hast. Ein Tipp hakt den Satz ab und startet die Pause. Schaffst du mehr, steht der Rekord gleich am Satz.</p>
+      </div>
+      <div class="tel loggen-tel"><i class="taste l1"></i><i class="taste l2"></i><i class="taste l3"></i><i class="taste r1"></i>
+        <div class="schirm">
+          <div class="hub">
+            <img src="/assets/img/gingr-1207-workout-990.webp"
+            srcset="/assets/img/gingr-1207-workout-300.webp 300w, /assets/img/gingr-1207-workout-600.webp 600w, /assets/img/gingr-1207-workout-990.webp 990w"
+            sizes="(min-width: 900px) min(28.5vw, 26rem), 17.5rem" width="300" height="652" fetchpriority="high"
+            alt="Laufendes Workout: Bankdrücken mit Aufwärmsatz und drei abgehakten Sätzen, Satz 3 mit 83,75 kg ist ein Rekord, unten läuft die Pause mit 2:49">
+          <!-- Belebt nur mit JavaScript (html.lebt). Die Lagen sind Pixel im 600er-Raster des Bildes 01-workout
+               vom 07.12., bauen.mjs rechnet sie in Prozent um. Der Ablauf steht in gingr.js (trainingBeleben):
+               Satz 3 ist getippt, aber noch offen; der Tipp hakt ihn ab, er wird zum Rekord, die Pause beginnt neu.
+               Am Ende steht genau das Bild. -->
+          <div class="ebene" data-ebene="training" style="--bild:url(/assets/img/gingr-1207-workout-990.webp)" aria-hidden="true">
+            <span class="lage decke nr3" style="{{L:30,647.4,68,695.4}};font-size:{{F:19}}">3</span>
+            <span class="lage stueck medaille" style="{{L:30,647.4,68,695.4}}"></span>
+            <span class="lage stueck gewicht3" style="{{L:136,657,214,691}}"></span>
+            <span class="lage decke plus3" style="{{L:239,657,285,691}}"></span>
+            <span class="lage stueck leer3" style="{{L:517,640,579.5,703:517,705.4}}"></span>
+            <span class="lage stueck voll3" style="{{L:517,640,579.5,703}}"></span>
+            <span class="lage ring3" style="{{L:520.9,644.1,575.5,698.6}}"></span>
+            <span class="lage finger" style="{{L:520.9,644.1,575.5,698.6}}"></span>
+            <span class="lage decke punkt4" style="{{L:448,364.6,461.5,378.6}}"><i></i></span>
+            <span class="lage zahl volumen" style="{{L:114.2,188.6,240,227.6}};font-size:{{F:27.8}}">1.700&#8239;kg</span>
+            <span class="lage zahl saetze" style="{{L:372.8,188.6,402,227.6}};font-size:{{F:27.8}}">2</span>
+            <span class="lage zahl uhr" style="{{L:136.8,1169.5,250,1223.5}};font-size:{{F:47.5}};--grund:var(--app-leiste)">0:03</span>
+            <span class="lage decke linie" style="{{L:54,1150.9,547,1157.6}}"><i></i></span>
+            <span class="lage zahl satznr" style="{{L:428,1230.6,440,1254.6}};font-size:{{F:17.6}};--grund:var(--app-leiste)">3</span>
+          </div>
+          </div>
+          <i class="maske"></i><i class="insel"></i>
+        </div>
+      </div>
+      <div class="takt" data-takt="1">
+        <h2>Am Ende siehst du deinen&nbsp;Platz.</h2>
+        <p class="text">Neue Trophäen stehen oben. Darunter das Podest der Woche und wie viel dir bis zum Nächsten fehlt.</p>
+      </div>
+      <div class="tel ende-tel"><i class="taste l1"></i><i class="taste l2"></i><i class="taste l3"></i><i class="taste r1"></i>
+        <div class="schirm">
+          <div class="blatt">
+            <img src="/assets/img/gingr-1207-ende-990.webp"
+            srcset="/assets/img/gingr-1207-ende-300.webp 300w, /assets/img/gingr-1207-ende-600.webp 600w, /assets/img/gingr-1207-ende-990.webp 990w"
+            sizes="(min-width: 900px) min(28.5vw, 26rem), 17.5rem" width="300" height="652" loading="lazy" decoding="async"
+            alt="Training fertig: Medaille Bank mit Körpergewicht in Gold, darunter das Podest dieser Woche mit Freunden, Platz 9, und die Übungen mit ihren besten Sätzen">
+            <!-- 02-ende vom 07.12.: die Medaille springt auf, die drei Säulen des Podests steigen, dein Volumen zählt hoch. -->
+            <div class="ebene" data-ebene="ende" style="--bild:url(/assets/img/gingr-1207-ende-990.webp)" aria-hidden="true">
+              <span class="lage decke" style="{{L:30,228,100,320}}"><i class="stueck orden"></i></span>
+              <span class="lage decke" style="{{L:112,230,500,320}}"><i class="stueck ordentext"></i></span>
+              <span class="lage decke saeule" data-hub="48.3" style="{{L:207.5,407,392.5,711.8}}"><i class="stueck"></i></span>
+              <span class="lage decke saeule" data-hub="42.7" style="{{L:393,437,578,711.8}}"><i class="stueck"></i></span>
+              <span class="lage decke saeule du" data-hub="44" style="{{L:22,430,207,711.8}}"><i class="stueck"><b class="zahl dukg" style="font-size:{{F:17.6}}">5.743 kg</b></i></span>
+              <span class="lage decke reihe" style="{{L:20,798,580,915}}"><i class="stueck"></i></span>
+              <span class="lage decke reihe" style="{{L:20,930,580,1032}}"><i class="stueck"></i></span>
+              <span class="lage decke reihe" style="{{L:20,1045,580,1148}}"><i class="stueck"></i></span>
+            </div>
+          </div>
+          <i class="insel"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eine Beispielwoche: Montag Drücken, Mittwoch Ziehen, Freitag Oberkörper. Übungen, Sätze und Muskeln
+       stehen in gingr.js (TRAININGS, aus dem Katalog der App). Im HTML steht der Endstand der Figur für Leser
+       ohne JavaScript. Mit Bewegung ist der Abschnitt eine angeheftete Bühne, die die Woche abspielt. -->
+  <section class="feld nacht woche" aria-labelledby="woche-titel">
+    <div class="in woche-raster">
+      <div class="woche-text">
+        <ol class="tage" aria-label="Diese Woche: Training am Montag, Mittwoch und Freitag">
+          <li class="an" data-tag="mo">Mo</li><li>Di</li><li class="an" data-tag="mi">Mi</li><li>Do</li><li class="an" data-tag="fr">Fr</li><li>Sa</li><li>So</li>
+        </ol>
+        <div class="schritte">
+          <div class="schritt" data-schritt="0">
+            <h2 id="woche-titel">Sieh, was du trainiert hast.</h2>
+            <p class="text">Jeder Satz färbt deine Muskeln. Montag war Drücken: Brust, Schultern und Trizeps.</p>
+          </div>
+          <div class="schritt" data-schritt="1">
+            <h2>Mittwoch kommt der Rücken dazu.</h2>
+            <p class="text">Klimmzüge, Rudern, Latzug, Curls. Rücken und Bizeps werden orange.</p>
+          </div>
+          <div class="schritt" data-schritt="2">
+            <h2>Freitag wird das Orange kräftiger.</h2>
+            <p class="text">Je öfter ein Muskel dran war, desto kräftiger wird seine Farbe.</p>
+          </div>
+          <div class="schritt" data-schritt="3">
+            <h2>Beine fehlen noch.</h2>
+            <p class="text">Drei Trainings und kein einziger Satz für die Beine. Das siehst du, bevor die Woche vorbei ist.</p>
+          </div>
+        </div>
+      </div>
+      <div class="woche-bild">
+        <div class="figuren" data-figur="woche" role="img" aria-label="Die Muskelfigur aus GingR, vorn und hinten: Brust, Schultern, Rücken und Arme orange, die Beine grau">
+          <svg class="figur" viewBox="0 0 652.9 1268.7" style="{{FARBEN:diese:vorn}}"><use href="#koerper-vorn"/></svg>
+          <svg class="figur" viewBox="0 0 652.9 1268.7" style="{{FARBEN:diese:hinten}}"><use href="#koerper-hinten"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drei große Telefone, die der untere Rand des Feldes anschneidet. Am Handy eine Reihe zum Wischen. -->
+  <section class="feld ingwer freunde" aria-labelledby="freunde-titel">
+    <div class="in">
+      <div class="freunde-kopf">
+        <h2 id="freunde-titel">Wer liegt diese Woche&nbsp;vorn?</h2>
+        <p class="satz">Podest, Tauziehen und Gruppen. Dabei ist nur, wen du einlädst.</p>
+      </div>
+      <div class="handys">
+        <div class="tel eins"><i class="taste l1"></i><i class="taste l2"></i><i class="taste l3"></i><i class="taste r1"></i><div class="schirm"><img src="/assets/img/gingr-1207-freunde-990.webp"
+            srcset="/assets/img/gingr-1207-freunde-300.webp 300w, /assets/img/gingr-1207-freunde-600.webp 600w, /assets/img/gingr-1207-freunde-990.webp 990w"
+            sizes="(min-width: 900px) 25.5vw, 15.5rem" width="300" height="652" loading="lazy"
+            alt="Freunde: Lara und Ben feiern dein Training von Samstag, darunter wer gerade trainiert und das Podest der letzten Woche mit Finn, Lara und Sophie">
+          <!-- 04-freunde vom 07.12.: wer gerade trainiert, pulsiert; die Daumen springen; das Podest der letzten Woche steigt. -->
+          <div class="ebene" data-ebene="freunde" style="--bild:url(/assets/img/gingr-1207-freunde-990.webp)" aria-hidden="true">
+            <span class="lage stueck daumen" style="{{L:54,222.2,86.4,254.2}}"></span>
+            <span class="lage stueck daumen" style="{{L:98.1,222.2,130.5,254.2}}"></span>
+            <span class="lage puls" style="{{L:27.3,330,103.6,406.4}}"></span>
+            <span class="lage puls" style="{{L:130.9,330,207.3,406.4}}"></span>
+            <span class="lage puls" style="{{L:234.5,330,310.9,406.4}}"></span>
+            <span class="lage decke saeule" data-hub="44.4" style="{{L:16.5,562,205.4,850.9}}"><i class="stueck"></i></span>
+            <span class="lage decke saeule" data-hub="43.6" style="{{L:394.6,566,583.5,850.9}}"><i class="stueck"></i></span>
+            <span class="lage decke saeule" data-hub="45.9" style="{{L:205.5,530,394.5,850.9}}"><i class="stueck"></i></span>
+          </div>
+          <i class="insel"></i></div></div>
+        <div class="tel zwei"><i class="taste l1"></i><i class="taste l2"></i><i class="taste l3"></i><i class="taste r1"></i><div class="schirm"><img src="/assets/img/gingr-1207-tauziehen-990.webp"
+            srcset="/assets/img/gingr-1207-tauziehen-300.webp 300w, /assets/img/gingr-1207-tauziehen-600.webp 600w, /assets/img/gingr-1207-tauziehen-990.webp 990w"
+            sizes="(min-width: 900px) 25.5vw, 15.5rem" width="300" height="652" loading="lazy"
+            alt="Tauziehen mit Lara: seit sieben Wochen zusammen, diese Woche 5.743 kg gegen 14.820 kg, darunter Trainings, Volumen, Sätze und die Übungen im Vergleich">
+          <!-- 05-tauziehen vom 07.12.: das Seil und die Regler sind nachgezeichnet (Linie, oranger Teil, Knopf) und
+               ziehen aus der Mitte an ihren Platz. --p ist der Platz des Knopfes im Bild. -->
+          <div class="ebene" data-ebene="tauziehen" aria-hidden="true">
+            <span class="lage seil gross" data-p="0.2766" style="{{L:142.3,488.6,457.7,520.5}}"><i></i><b></b></span>
+            <span class="lage seil" data-p="0.1997" style="{{L:139.5,779,460.5,797.3}}"><i></i><b></b></span>
+            <span class="lage seil" data-p="0.2791" style="{{L:139.5,844.5,460.5,862.8}}"><i></i><b></b></span>
+            <span class="lage seil" data-p="0.5283" style="{{L:139.5,909.9,460.5,928.3}}"><i></i><b></b></span>
+            <span class="lage seil" data-p="0.5203" style="{{L:191.4,1061.3,479.5,1079.6}}"><i></i><b></b></span>
+            <span class="lage seil" data-p="0.5016" style="{{L:191.4,1143.6,479.5,1161.9}}"><i></i><b></b></span>
+            <span class="lage seil" data-p="0.4967" style="{{L:191.4,1225.8,479.5,1244.2}}"><i></i><b></b></span>
+          </div>
+          <i class="insel"></i></div></div>
+        <div class="tel drei"><i class="taste l1"></i><i class="taste l2"></i><i class="taste l3"></i><i class="taste r1"></i><div class="schirm"><img src="/assets/img/gingr-1207-gruppe-990.webp"
+            srcset="/assets/img/gingr-1207-gruppe-300.webp 300w, /assets/img/gingr-1207-gruppe-600.webp 600w, /assets/img/gingr-1207-gruppe-990.webp 990w"
+            sizes="(min-width: 900px) 25.5vw, 15.5rem" width="300" height="652" loading="lazy"
+            alt="Die Gruppe Handball Herren mit sieben Mitgliedern: ihre Figur stemmt 140 kg, 149 Trainings, nächste Stufe 200 kg in 26 Trainings">
+          <!-- 06-gruppe vom 07.12.: die Abzeichen der Stufen kommen nacheinander, der Balken zur nächsten füllt sich. -->
+          <div class="ebene" data-ebene="gruppe" style="--bild:url(/assets/img/gingr-1207-gruppe-990.webp)" aria-hidden="true">
+            <span class="lage decke abz" style="{{L:23.25,1035,102.25,1114}}"><i class="stueck"></i></span>
+            <span class="lage decke abz" style="{{L:115.95,1035,194.95,1114}}"><i class="stueck"></i></span>
+            <span class="lage decke abz" style="{{L:208.7,1035,287.7,1114}}"><i class="stueck"></i></span>
+            <span class="lage decke abz" style="{{L:301.4,1035,380.4,1114}}"><i class="stueck"></i></span>
+            <span class="lage decke abz" style="{{L:391.65,1032.5,475.65,1116.5}}"><i class="stueck"></i></span>
+            <span class="lage decke fuell" style="{{L:21,939.6,386.6,953.1}};--grund:var(--app-spur)"><i></i></span>
+          </div>
+          <i class="insel"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hevy und Strong, geprüft am 11.12.2026 auf ihren eigenen Seiten: Hevy kostenlos höchstens 4 Routinen
+       und 7 eigene Übungen (hevyapp.com/hevy-pricing-comparison), „Dein kompletter Trainingsverlauf“ und
+       „Unbegrenzt viele Routinen“ unter HEVY PRO, Hevy Pro ab 3,49 € im Monat (App Store DE, id1458862350, Preis steht nicht auf der Seite);
+       Strong kostenlos „auf 3 benutzerdefinierte Routinen beschränkt“ (App Store DE, id464254577).
+       GingR hat keine solche Grenze (GymApp, keine Begrenzung von Routinen oder eigenen Übungen im Code).
+       Ändert einer der beiden seine Grenzen, muss dieser Abschnitt mit. -->
+  <section class="feld nacht frei" aria-labelledby="frei-titel">
+    <div class="in">
+      <h2 id="frei-titel">GingR hat kein&nbsp;Pro.</h2>
+      <dl class="zahlen">
+        <div><dt>Routinen kostenlos bei Hevy</dt><dd class="gross">4</dd><dd class="klein">Die fünfte und dein kompletter Verlauf kosten Pro, ab 3,49&nbsp;€ im Monat.</dd></div>
+        <div><dt>Routinen kostenlos bei Strong</dt><dd class="gross">3</dd><dd class="klein">Mehr gibt es nur mit Strong&nbsp;PRO.</dd></div>
+        <div class="wir"><dt>kostenlos bei GingR</dt><dd class="gross">Alles</dd><dd class="klein">So viele Routinen, wie du willst. Dazu dein ganzer Verlauf, Freunde und Analyse.</dd></div>
+      </dl>
+      <div class="frei-fuss">
+        <div>
+          <p class="text">Die App läuft auch offline. Ein Konto brauchst du erst für Freunde und für ein zweites Gerät.</p>
+          <p><a class="mehr" href="/gingr/umzug/">Von Hevy oder Strong? Deine Workouts kommen mit.</a></p>
+        </div>
+        <p class="quelle">Hevy und Strong laut ihren Seiten im App Store und auf hevyapp.com, Stand Dezember 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feld nacht dabei" aria-labelledby="dabei-titel">
+    <div class="in">
+      <div class="dabei-satz">
+        <h2 id="dabei-titel">Außerdem&nbsp;dabei.</h2>
+        <ul class="dabei-liste">
+          <li>Über 500 Übungen, fast jede mit gezeichneter Bewegung.</li>
+          <li>Fertige&nbsp;Programme.</li>
+          <li>Supersätze und Aufwärmsätze.</li>
+          <li>Scheiben pro Seite für deine&nbsp;Stange.</li>
+          <li>Links und rechts getrennt&nbsp;loggen.</li>
+          <li>Zu zweit ein Workout&nbsp;loggen.</li>
+          <li>Diese Woche neben der&nbsp;letzten.</li>
+          <li>Trophäen von Bronze bis&nbsp;Platin.</li>
+          <li>Pause auf dem Sperrbildschirm.</li>
+          <li>Streak mit Flamme im&nbsp;Widget.</li>
+          <li>Apple Health und Health&nbsp;Connect.</li>
+          <li>Körpergewicht, Maße und&nbsp;Fotos.</li>
+          <li>Training als Bild&nbsp;teilen.</li>
+          <li>Export als CSV und&nbsp;JSON.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="feld ingwer schluss" id="laden" aria-labelledby="laden-titel">
+    <div class="in schluss-raster">
+      <div class="schluss-text">
+        <h2 id="laden-titel">Hol dir GingR.</h2>
+        <p class="satz">Kostenlos, ohne Werbung, ohne Abo.<br>Für iPhone und Android.</p>
+        <div class="laden">
+          <div class="qr" role="img" aria-label="QR-Code: öffnet GingR im App Store oder bei Google Play">{{QR}}</div>
+          <a class="knopf nur-handy" href="/gingr/app/?s=webseite">Kostenlos laden</a>
+          <ul class="laeden" aria-label="Herunterladen">
+            <li><a class="knopf" href="https://apps.apple.com/app/apple-store/id6799707730?pt=129287475&amp;ct=webseite&amp;mt=8">Im App Store laden</a></li>
+            <li><a class="knopf" href="https://play.google.com/store/apps/details?id=com.lywebstudio.ginger&amp;referrer=utm_source%3Dwebseite%26utm_campaign%3Dgingr-app">Bei Google Play laden</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="schluss-bild" aria-hidden="true">
+        <div class="tel"><i class="taste l1"></i><i class="taste l2"></i><i class="taste l3"></i><i class="taste r1"></i><div class="schirm"><img src="/assets/img/gingr-1207-home-990.webp"
+            srcset="/assets/img/gingr-1207-home-300.webp 300w, /assets/img/gingr-1207-home-600.webp 600w, /assets/img/gingr-1207-home-990.webp 990w"
+            sizes="(min-width: 900px) 21rem, 17rem" width="300" height="652" loading="lazy"
+            alt="">
+          <!-- 03-home vom 07.12.: der Haken setzt auf, die Balken der Woche wachsen. -->
+          <div class="ebene" data-ebene="home" style="--bild:url(/assets/img/gingr-1207-home-990.webp)" aria-hidden="true">
+            <span class="lage stueck haken" style="{{L:41,221,71,251}}"></span>
+            <span class="lage decke balken" data-f="1" style="{{L:354.4,731.8,532.3,739.6}};--grund:var(--app-spur)"><i></i></span>
+            <span class="lage decke balken" data-f="0.9255" style="{{L:354.4,802.7,532.3,810.5}};--grund:var(--app-spur)"><i></i></span>
+            <span class="lage decke balken" data-f="0.7121" style="{{L:354.4,838.1,532.3,846}};--grund:var(--app-spur)"><i></i></span>
+            <span class="lage decke balken" data-f="0.211" style="{{L:354.4,909,532.3,916.9}};--grund:var(--app-spur)"><i></i></span>
+          </div>
+          <i class="insel"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="feld nacht fuss">
+  <div class="in">
+    <div class="fuss-oben">
+      <div class="fuss-marke">
+        <a class="marke" href="/gingr/">GingR</a>
+        <p>GingR wird von der ly&#8209;webstudio UG (haftungsbeschränkt) in Berlin entwickelt und betrieben. Geschäftsführer ist Leon&nbsp;Brodersen.</p>
+      </div>
+      <ul class="fuss-links">
+        <li><a href="/impressum.html">Impressum</a></li>
+        <li><a href="/gingr/datenschutz/">Datenschutz der App</a></li>
+        <li><a href="/agb.html">AGB</a></li>
+        <li><a href="/datenschutz.html">Datenschutz der Webseite</a></li>
+        <li><a href="/widerruf.html">Widerruf</a></li>
+        <li><a href="mailto:support@ly-webstudio.de">support@ly-webstudio.de</a></li>
+      </ul>
+    </div>
+    <div class="fuss-unten">
+      <p>ly&#8209;webstudio UG (haftungsbeschränkt), HRB&nbsp;285808&nbsp;B. Alle Zahlen auf dieser Seite sind Beispieldaten.</p>
+      <a class="studio" href="/">ly&#8209;webstudio</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Was gingr.js je Sprache braucht: das Zahlenformat. -->
+<script type="application/json" id="gingr-text">
+{
+  "zahlen": "de-DE"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://www.ly-webstudio.de/gingr/#app",
+      "name": "GingR",
+      "alternateName": "GingR: Gym Workout Tracker",
+      "url": "https://www.ly-webstudio.de/gingr/",
+      "description": "Kostenlose Trainings-App fürs Gym, für iPhone und Android: jeder Satz färbt die trainierten Muskeln, jede Woche steht neben der letzten, dazu Podest, Tauziehen, Gruppen und Medaillen mit Freunden. Ohne Abo, ohne Werbung.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "iOS, Android",
+      "inLanguage": ["de", "en", "it", "nl", "da", "sv", "es", "fr"],
+      "image": "https://www.ly-webstudio.de/assets/img/gingr-1207-home-600.webp",
+      "author": { "@id": "https://www.ly-webstudio.de/#organisation" },
+      "publisher": { "@id": "https://www.ly-webstudio.de/#organisation" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "sameAs": ["https://apps.apple.com/de/app/gingr-gym-workout-tracker/id6799707730", "https://play.google.com/store/apps/details?id=com.lywebstudio.ginger"]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.ly-webstudio.de/#organisation",
+      "name": "ly-webstudio",
+      "legalName": "ly-webstudio UG (haftungsbeschränkt)",
+      "url": "https://www.ly-webstudio.de/",
+      "email": "support@ly-webstudio.de",
+      "founder": { "@type": "Person", "name": "Leon Brodersen" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.ly-webstudio.de/gingr/#seite",
+      "url": "https://www.ly-webstudio.de/gingr/",
+      "name": "GingR: Sieh, was du trainiert hast",
+      "inLanguage": "de",
+      "about": { "@id": "https://www.ly-webstudio.de/gingr/#app" },
+      "publisher": { "@id": "https://www.ly-webstudio.de/#organisation" }
+    }
+  ]
+}
+</script>
+</body>
+
+</html>
